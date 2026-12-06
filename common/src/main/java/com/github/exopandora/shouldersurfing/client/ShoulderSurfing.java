@@ -16,7 +16,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
@@ -125,9 +124,7 @@ public class ShoulderSurfing implements IShoulderSurfing {
 		var interactionRange = Config.CLIENT.getCrosshairConfig().getCrosshairType().isAimingDecoupled()
 			? 400
 			: Config.CLIENT.getObjectPickerConfig().getCustomRaytraceDistance();
-		var pickContext = new PickContext.Builder(camera)
-			.withFluidContext(ClipContext.Fluid.SOURCE_ONLY)
-			.build();
+		var pickContext = new PickContext.Builder(camera).build();
 		var hitResult = this.objectPicker.pick(pickContext, interactionRange, 1.0F, player);
 		this.lookAtPosition(hitResult.getLocation());
 	}
