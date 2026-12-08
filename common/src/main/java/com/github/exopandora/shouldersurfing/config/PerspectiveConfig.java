@@ -24,6 +24,10 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final IntValue temporaryFirstPersonWhenAimingMinimumTime;
 	private final IntValue temporaryFirstPersonWhenAimingAdditionalTime;
 	
+	private final BooleanValue isTemporaryFirstPersonWhenClimbingEnabled;
+	private final IntValue temporaryFirstPersonWhenClimbingMinimumTime;
+	private final IntValue temporaryFirstPersonWhenClimbingAdditionalTime;
+	
 	private final BooleanValue isTemporaryFirstPersonWhenFallFlyingEnabled;
 	private final IntValue temporaryFirstPersonWhenFallFlyingMinimumTime;
 	private final IntValue temporaryFirstPersonWhenFallFlyingAdditionalTime;
@@ -95,6 +99,24 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 		this.temporaryFirstPersonWhenAimingAdditionalTime = builder
 			.comment("The additional time in ticks the perspective will stay in temporary first person after aiming.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_aiming.additional_time")
+			.defineInRange("additional_time", 20, 0, Integer.MAX_VALUE);
+		
+		builder.pop();
+		builder.push("when_climbing");
+		
+		this.isTemporaryFirstPersonWhenClimbingEnabled = builder
+			.comment("Whether to temporarily switch to first person when climbing.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_climbing.enabled")
+			.define("enabled", false);
+		
+		this.temporaryFirstPersonWhenClimbingMinimumTime = builder
+			.comment("The minium time in ticks temporary first person will be active when climbing.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_climbing.minimum_time")
+			.defineInRange("minimum_time", 60, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenClimbingAdditionalTime = builder
+			.comment("The additional time in ticks the perspective will stay in temporary first person after climbing.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_climbing.additional_time")
 			.defineInRange("additional_time", 20, 0, Integer.MAX_VALUE);
 		
 		builder.pop();
@@ -254,6 +276,21 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public int getTemporaryFirstPersonWhenAimingAdditionalTime() {
 		return this.temporaryFirstPersonWhenAimingAdditionalTime.get();
+	}
+	
+	@Override
+	public boolean isTemporaryFirstPersonWhenClimbingEnabled() {
+		return this.isTemporaryFirstPersonWhenClimbingEnabled.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenClimbingMinimumTime() {
+		return this.temporaryFirstPersonWhenClimbingMinimumTime.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenClimbingAdditionalTime() {
+		return this.temporaryFirstPersonWhenClimbingAdditionalTime.get();
 	}
 	
 	@Override
