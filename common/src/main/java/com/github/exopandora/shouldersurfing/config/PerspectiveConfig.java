@@ -62,7 +62,7 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 		builder.push("when_in_constrained_spaces");
 		
 		this.isTemporaryFirstPersonWhenInConstrainedSpacesEnabled = builder
-			.comment("Whether to switch to first person temporarily when space constrained.")
+			.comment("Whether to temporarily switch to first person perspective when entering areas with limited height. For example, small buildings or caves.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.enabled")
 			.define("enabled", false);
 		
