@@ -243,6 +243,17 @@
   "${modId}.configuration.temporary_first_person": "Temporary first person",
   "${modId}.configuration.temporary_first_person.tooltip": "Temporary first person settings.",
 
+  "${modId}.configuration.when_aiming.button": "Edit",
+  "${modId}.configuration.when_aiming": "When aiming",
+  "${modId}.configuration.when_aiming.tooltip": "Temporary first person settings when aiming.",
+
+  "${modId}.configuration.perspective.temporary_first_person.when_aiming.enabled": "Enabled",
+  "${modId}.configuration.perspective.temporary_first_person.when_aiming.enabled.tooltip": "Whether to temporarily switch to first person when aiming.",
+  "${modId}.configuration.perspective.temporary_first_person.when_aiming.minimum_time": "Minimum time",
+  "${modId}.configuration.perspective.temporary_first_person.when_aiming.minimum_time.tooltip": "The minium time in ticks temporary first person will be active when aiming.",
+  "${modId}.configuration.perspective.temporary_first_person.when_aiming.additional_time": "Additional time",
+  "${modId}.configuration.perspective.temporary_first_person.when_aiming.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after aiming.",
+
   "${modId}.configuration.when_in_constrained_spaces.button": "Edit",
   "${modId}.configuration.when_in_constrained_spaces": "When in constrained spaces",
   "${modId}.configuration.when_in_constrained_spaces.tooltip": "Temporary first person settings when in constrained spaces.",
