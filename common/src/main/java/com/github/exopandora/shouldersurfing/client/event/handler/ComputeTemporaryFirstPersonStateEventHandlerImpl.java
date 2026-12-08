@@ -9,7 +9,12 @@ import com.github.exopandora.shouldersurfing.api.client.event.TickEvent;
 import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputeTemporaryFirstPersonStateEventHandler;
 import com.github.exopandora.shouldersurfing.api.client.event.handler.PerspectiveChangedEventHandler;
 import com.github.exopandora.shouldersurfing.api.client.event.handler.TickEventHandler;
+import com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera;
 import com.github.exopandora.shouldersurfing.config.Config;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 	public enum WhenAiming implements ComputeTemporaryFirstPersonStateEventHandler {
@@ -24,6 +29,78 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 				};
 				event.setResult(result);
 			}
+		}
+	}
+	
+	public static class WhenIndoors extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenIndoors INSTANCE = new WhenIndoors();
+		
+		private WhenIndoors() {
+			super();
+		}
+		
+		@Override
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenIndoorsEnabled();
+		}
+		
+		@Override
+		protected boolean isTemporaryFirstPersonActive() {
+			var cameraEntity = Minecraft.getInstance().getCameraEntity();
+			if (cameraEntity != null) {
+				var ceilingRadius = Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsCeilingSize().getRadius();
+				var level = cameraEntity.level();
+				var eyePos = BlockPos.containing(cameraEntity.getEyePosition(1.0F));
+				var minX = eyePos.getX() - ceilingRadius;
+				var maxX = eyePos.getX() + ceilingRadius + 1;
+				var minY = eyePos.getY();
+				var maxY = level.getMaxY();
+				var minZ = eyePos.getZ() - ceilingRadius;
+				var maxZ = eyePos.getZ() + ceilingRadius + 1;
+				return hasCeiling(level, minX, minY, minZ, maxX, maxY, maxZ);
+			}
+			return false;
+		}
+		
+		private static boolean hasCeiling(Level level, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+			for (var x = minX; x < maxX; x++) {
+				for (var z = minZ; z < maxZ; z++) {
+					if (!hasColumnCollision(level, x, z, minY, maxY)) {
+						return false;
+					}
+				}
+			}
+			return true;
+		}
+		
+		private static boolean hasColumnCollision(Level level, int x, int z, int minY, int maxY) {
+			for (var y = minY; y < maxY; y++) {
+				var pos = new BlockPos(x, y, z);
+				var blockState = level.getBlockState(pos);
+				if (hasCollision(blockState, level, pos)) {
+					return true;
+				}
+			}
+			return false;
+		}
+		
+		private static boolean hasCollision(BlockState blockState, Level level, BlockPos pos) {
+			return !blockState.isAir() && !blockState.getCollisionShape(level, pos).isEmpty() && !ShoulderSurfingCamera.hasNoCollision(blockState, level, pos);
+		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsMinimumTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsCooldownTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsAdditionalTime();
 		}
 	}
 	
