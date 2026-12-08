@@ -67,7 +67,7 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.define("enabled", false);
 		
 		this.temporaryFirstPersonWhenInConstrainedSpacesMinimumTime = builder
-			.comment("The minium time in ticks the temporary first will be active when entering a constrained space.")
+			.comment("The minium time in ticks temporary first person will be active when entering a constrained space.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.minimum_time")
 			.defineInRange("minimum_time", 60, 0, Integer.MAX_VALUE);
 		
