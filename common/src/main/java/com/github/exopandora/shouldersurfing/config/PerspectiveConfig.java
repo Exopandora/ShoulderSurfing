@@ -1,11 +1,13 @@
 package com.github.exopandora.shouldersurfing.config;
 
+import com.github.exopandora.shouldersurfing.api.client.CeilingSize;
 import com.github.exopandora.shouldersurfing.api.client.Perspective;
 import com.github.exopandora.shouldersurfing.api.config.IPerspectiveConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec.BooleanValue;
 import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 import net.neoforged.neoforge.common.ModConfigSpec.DoubleValue;
+import net.neoforged.neoforge.common.ModConfigSpec.EnumValue;
 import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
 
 import static com.github.exopandora.shouldersurfing.ShoulderSurfingCommon.MOD_ID;
@@ -24,6 +26,11 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold;
+	private final BooleanValue isTemporaryFirstPersonWhenIndoorsEnabled;
+	private final IntValue temporaryFirstPersonWhenIndoorsMinimumTime;
+	private final IntValue temporaryFirstPersonWhenIndoorsAdditionalTime;
+	private final IntValue temporaryFirstPersonWhenIndoorsCooldownTime;
+	private final EnumValue<CeilingSize> temporaryFirstPersonWhenIndoorsCeilingSize;
 	
 	protected PerspectiveConfig(ModConfigSpec.Builder builder) {
 		builder.push("perspective");
@@ -100,6 +107,35 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 		
 		builder.pop();
 		builder.pop();
+		
+		builder.push("when_indoors");
+		
+		this.isTemporaryFirstPersonWhenIndoorsEnabled = builder
+			.comment("Whether to temporarily switch to first person when indoors.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.enabled")
+			.define("enabled", false);
+		
+		this.temporaryFirstPersonWhenIndoorsMinimumTime = builder
+			.comment("The minium time in ticks temporary first person will be active when going indoors.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.minimum_time")
+			.defineInRange("minimum_time", 60, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenIndoorsAdditionalTime = builder
+			.comment("The additional time in ticks the perspective will stay in temporary first person after going outdoors.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.additional_time")
+			.defineInRange("additional_time", 20, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenIndoorsCooldownTime = builder
+			.comment("The time in ticks temporary first person will be on cooldown before it can be entered again.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.cooldown_time")
+			.defineInRange("cooldown_time", 60, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenIndoorsCeilingSize = builder
+			.comment("The size of the ceiling in blocks that needs to exist above the player in order to be considered indoors.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.ceiling_size")
+			.defineEnum("ceiling_size", CeilingSize.SIZE_3X3, CeilingSize.values());
+		
+		builder.pop();
 		builder.pop();
 		builder.pop();
 	}
@@ -171,5 +207,30 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold() {
 		return this.temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold.get();
+	}
+	
+	@Override
+	public boolean isTemporaryFirstPersonWhenIndoorsEnabled() {
+		return this.isTemporaryFirstPersonWhenIndoorsEnabled.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenIndoorsMinimumTime() {
+		return this.temporaryFirstPersonWhenIndoorsMinimumTime.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenIndoorsAdditionalTime() {
+		return this.temporaryFirstPersonWhenIndoorsAdditionalTime.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenIndoorsCooldownTime() {
+		return this.temporaryFirstPersonWhenIndoorsCooldownTime.get();
+	}
+	
+	@Override
+	public CeilingSize getTemporaryFirstPersonWhenIndoorsCeilingSize() {
+		return this.temporaryFirstPersonWhenIndoorsCeilingSize.get();
 	}
 }
