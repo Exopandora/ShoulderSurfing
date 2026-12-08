@@ -254,6 +254,17 @@
   "${modId}.configuration.perspective.temporary_first_person.when_aiming.additional_time": "Additional time",
   "${modId}.configuration.perspective.temporary_first_person.when_aiming.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after aiming.",
 
+  "${modId}.configuration.when_fall_flying.button": "Edit",
+  "${modId}.configuration.when_fall_flying": "When fall flying",
+  "${modId}.configuration.when_fall_flying.tooltip": "Temporary first person settings when fall flying.",
+
+  "${modId}.configuration.perspective.temporary_first_person.when_fall_flying.enabled": "Enabled",
+  "${modId}.configuration.perspective.temporary_first_person.when_fall_flying.enabled.tooltip": "Whether to temporarily switch to first person when the fall flying.",
+  "${modId}.configuration.perspective.temporary_first_person.when_fall_flying.minimum_time": "Minimum time",
+  "${modId}.configuration.perspective.temporary_first_person.when_fall_flying.minimum_time.tooltip": "The minium time in ticks temporary first person will be active when the fall flying.",
+  "${modId}.configuration.perspective.temporary_first_person.when_fall_flying.additional_time": "Additional time",
+  "${modId}.configuration.perspective.temporary_first_person.when_fall_flying.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after landing.",
+
   "${modId}.configuration.when_in_constrained_spaces.button": "Edit",
   "${modId}.configuration.when_in_constrained_spaces": "When in constrained spaces",
   "${modId}.configuration.when_in_constrained_spaces.tooltip": "Temporary first person settings when in constrained spaces.",

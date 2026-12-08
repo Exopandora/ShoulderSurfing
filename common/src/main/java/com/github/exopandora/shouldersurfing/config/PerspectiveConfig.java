@@ -20,6 +20,10 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final ConfigValue<Perspective> defaultPerspective;
 	private final BooleanValue isPerspectivePersistent;
 	
+	private final BooleanValue isTemporaryFirstPersonWhenFallFlyingEnabled;
+	private final IntValue temporaryFirstPersonWhenFallFlyingMinimumTime;
+	private final IntValue temporaryFirstPersonWhenFallFlyingAdditionalTime;
+	
 	private final BooleanValue isTemporaryFirstPersonWhenInConstrainedSpacesEnabled;
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesMinimumTime;
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesAdditionalTime;
@@ -92,6 +96,24 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.comment("The additional time in ticks the perspective will stay in temporary first person after aiming.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_aiming.additional_time")
 			.defineInRange("additional_time", 20, 0, Integer.MAX_VALUE);
+		
+		builder.pop();
+		builder.push("when_fall_flying");
+		
+		this.isTemporaryFirstPersonWhenFallFlyingEnabled = builder
+			.comment("Whether to temporarily switch to first person when the fall flying.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_fall_flying.enabled")
+			.define("enabled", false);
+		
+		this.temporaryFirstPersonWhenFallFlyingMinimumTime = builder
+			.comment("The minium time in ticks temporary first person will be active when the fall flying.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_fall_flying.minimum_time")
+			.defineInRange("minimum_time", 0, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenFallFlyingAdditionalTime = builder
+			.comment("The additional time in ticks the perspective will stay in temporary first person after landing.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_fall_flying.additional_time")
+			.defineInRange("additional_time", 0, 0, Integer.MAX_VALUE);
 		
 		builder.pop();
 		builder.push("when_in_constrained_spaces");
@@ -232,6 +254,21 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public int getTemporaryFirstPersonWhenAimingAdditionalTime() {
 		return this.temporaryFirstPersonWhenAimingAdditionalTime.get();
+	}
+	
+	@Override
+	public boolean isTemporaryFirstPersonWhenFallFlyingEnabled() {
+		return this.isTemporaryFirstPersonWhenFallFlyingEnabled.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenFallFlyingMinimumTime() {
+		return this.temporaryFirstPersonWhenFallFlyingMinimumTime.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenFallFlyingAdditionalTime() {
+		return this.temporaryFirstPersonWhenFallFlyingAdditionalTime.get();
 	}
 	
 	@Override

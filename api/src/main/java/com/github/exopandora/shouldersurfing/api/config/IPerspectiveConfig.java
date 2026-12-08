@@ -57,6 +57,12 @@ public interface IPerspectiveConfig {
 	
 	int getTemporaryFirstPersonWhenAimingAdditionalTime();
 	
+	boolean isTemporaryFirstPersonWhenFallFlyingEnabled();
+	
+	int getTemporaryFirstPersonWhenFallFlyingMinimumTime();
+	
+	int getTemporaryFirstPersonWhenFallFlyingAdditionalTime();
+	
 	boolean isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
 	
 	int getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();

@@ -13,6 +13,7 @@ import com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera;
 import com.github.exopandora.shouldersurfing.config.Config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -42,6 +43,43 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		@Override
 		protected int getAdditionalTime() {
 			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenAimingAdditionalTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return 0;
+		}
+	}
+	
+	public static class WhenFallFlying extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenFallFlying INSTANCE = new WhenFallFlying();
+		
+		private WhenFallFlying() {
+			super();
+		}
+		
+		@Override
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenFallFlyingEnabled();
+		}
+		
+		@Override
+		protected boolean isTemporaryFirstPersonActive() {
+			var cameraEntity = Minecraft.getInstance().getCameraEntity();
+			if (cameraEntity instanceof LivingEntity living) {
+				return living.isFallFlying();
+			}
+			return false;
+		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenFallFlyingMinimumTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenFallFlyingAdditionalTime();
 		}
 		
 		@Override
