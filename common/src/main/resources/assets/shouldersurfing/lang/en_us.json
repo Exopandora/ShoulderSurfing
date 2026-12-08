@@ -254,6 +254,17 @@
   "${modId}.configuration.perspective.temporary_first_person.when_aiming.additional_time": "Additional time",
   "${modId}.configuration.perspective.temporary_first_person.when_aiming.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after aiming.",
 
+  "${modId}.configuration.when_climbing.button": "Edit",
+  "${modId}.configuration.when_climbing": "When climbing",
+  "${modId}.configuration.when_climbing.tooltip": "Temporary first person settings when climbing.",
+
+  "${modId}.configuration.perspective.temporary_first_person.when_climbing.enabled": "Enabled",
+  "${modId}.configuration.perspective.temporary_first_person.when_climbing.enabled.tooltip": "Whether to temporarily switch to first person when climbing.",
+  "${modId}.configuration.perspective.temporary_first_person.when_climbing.minimum_time": "Minimum time",
+  "${modId}.configuration.perspective.temporary_first_person.when_climbing.minimum_time.tooltip": "The minium time in ticks temporary first person will be active when climbing.",
+  "${modId}.configuration.perspective.temporary_first_person.when_climbing.additional_time": "Additional time",
+  "${modId}.configuration.perspective.temporary_first_person.when_climbing.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after climbing.",
+
   "${modId}.configuration.when_fall_flying.button": "Edit",
   "${modId}.configuration.when_fall_flying": "When fall flying",
   "${modId}.configuration.when_fall_flying.tooltip": "Temporary first person settings when fall flying.",
