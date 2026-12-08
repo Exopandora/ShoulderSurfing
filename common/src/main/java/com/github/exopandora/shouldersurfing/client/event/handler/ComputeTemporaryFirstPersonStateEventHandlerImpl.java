@@ -44,11 +44,6 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		protected int getAdditionalTime() {
 			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenAimingAdditionalTime();
 		}
-		
-		@Override
-		protected int getCooldownTime() {
-			return 0;
-		}
 	}
 	
 	public static class WhenClimbing extends AbstractTemporaryFirstPersonStateHandler {
@@ -81,11 +76,6 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		protected int getAdditionalTime() {
 			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenClimbingAdditionalTime();
 		}
-		
-		@Override
-		protected int getCooldownTime() {
-			return 0;
-		}
 	}
 	
 	public static class WhenFallFlying extends AbstractTemporaryFirstPersonStateHandler {
@@ -117,11 +107,6 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		@Override
 		protected int getAdditionalTime() {
 			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenFallFlyingAdditionalTime();
-		}
-		
-		@Override
-		protected int getCooldownTime() {
-			return 0;
 		}
 	}
 	
@@ -284,11 +269,6 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		protected int getAdditionalTime() {
 			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenPassengerAdditionalTime();
 		}
-		
-		@Override
-		protected int getCooldownTime() {
-			return 0;
-		}
 	}
 	
 	private abstract static class AbstractTemporaryFirstPersonStateHandler implements ComputeTemporaryFirstPersonStateEventHandler, PerspectiveChangedEventHandler, TickEventHandler {
@@ -349,7 +329,9 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		
 		protected abstract int getMinimumTime();
 		
-		protected abstract int getCooldownTime();
+		protected int getCooldownTime() {
+			return 0;
+		}
 		
 		protected abstract int getAdditionalTime();
 	}
