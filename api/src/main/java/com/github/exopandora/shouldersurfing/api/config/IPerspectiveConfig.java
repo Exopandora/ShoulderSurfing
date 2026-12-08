@@ -1,5 +1,6 @@
 package com.github.exopandora.shouldersurfing.api.config;
 
+import com.github.exopandora.shouldersurfing.api.client.CeilingSize;
 import com.github.exopandora.shouldersurfing.api.client.Perspective;
 
 public interface IPerspectiveConfig {
@@ -63,4 +64,14 @@ public interface IPerspectiveConfig {
 	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold();
 	
 	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold();
+	
+	boolean isTemporaryFirstPersonWhenIndoorsEnabled();
+	
+	int getTemporaryFirstPersonWhenIndoorsMinimumTime();
+	
+	int getTemporaryFirstPersonWhenIndoorsAdditionalTime();
+	
+	int getTemporaryFirstPersonWhenIndoorsCooldownTime();
+	
+	CeilingSize getTemporaryFirstPersonWhenIndoorsCeilingSize();
 }
