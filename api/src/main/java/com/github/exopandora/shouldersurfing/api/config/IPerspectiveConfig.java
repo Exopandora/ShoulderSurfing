@@ -18,37 +18,37 @@ public interface IPerspectiveConfig {
 	
 	@Deprecated
 	default boolean isTemporaryFirstPersonInConstrainedSpacesEnabled() {
-		return this.isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
+		return this.isTemporaryFirstPersonWhenInConstrainedSpaceEnabled();
 	}
 	
 	@Deprecated
 	default int getTemporaryFirstPersonInConstrainedSpacesMinimumTime() {
-		return this.getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();
+		return this.getTemporaryFirstPersonWhenInConstrainedSpaceMinimumTime();
 	}
 	
 	@Deprecated
 	default int getTemporaryFirstPersonInConstrainedSpacesAdditionalTime() {
-		return this.getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime();
+		return this.getTemporaryFirstPersonWhenInConstrainedSpaceAdditionalTime();
 	}
 	
 	@Deprecated
 	default int getTemporaryFirstPersonInConstrainedSpacesCooldownTime() {
-		return this.getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime();
+		return this.getTemporaryFirstPersonWhenInConstrainedSpaceCooldownTime();
 	}
 	
 	@Deprecated
 	default double getTemporaryFirstPersonOffsetXThreshold() {
-		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold();
+		return this.getTemporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold();
 	}
 	
 	@Deprecated
 	default double getTemporaryFirstPersonOffsetYThreshold() {
-		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold();
+		return this.getTemporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold();
 	}
 	
 	@Deprecated
 	default double getTemporaryFirstPersonOffsetZThreshold() {
-		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold();
+		return this.getTemporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold();
 	}
 	
 	boolean isTemporaryFirstPersonWhenAimingEnabled();
@@ -69,19 +69,19 @@ public interface IPerspectiveConfig {
 	
 	int getTemporaryFirstPersonWhenFallFlyingAdditionalTime();
 	
-	boolean isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
+	boolean isTemporaryFirstPersonWhenInConstrainedSpaceEnabled();
 	
-	int getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();
+	int getTemporaryFirstPersonWhenInConstrainedSpaceMinimumTime();
 	
-	int getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime();
+	int getTemporaryFirstPersonWhenInConstrainedSpaceAdditionalTime();
 	
-	int getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime();
+	int getTemporaryFirstPersonWhenInConstrainedSpaceCooldownTime();
 	
-	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold();
+	double getTemporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold();
 	
-	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold();
+	double getTemporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold();
 	
-	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold();
+	double getTemporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold();
 	
 	boolean isTemporaryFirstPersonWhenIndoorsEnabled();
 	

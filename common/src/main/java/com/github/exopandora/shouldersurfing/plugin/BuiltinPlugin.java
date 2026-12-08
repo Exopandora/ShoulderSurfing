@@ -69,9 +69,9 @@ public class BuiltinPlugin implements IShoulderSurfingPlugin {
 		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenFallFlying.INSTANCE);
 		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenFallFlying.INSTANCE);
 		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenFallFlying.INSTANCE);
-		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenInConstrainedSpaces.INSTANCE);
-		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenInConstrainedSpaces.INSTANCE);
-		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenInConstrainedSpaces.INSTANCE);
+		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenInConstrainedSpace.INSTANCE);
+		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenInConstrainedSpace.INSTANCE);
+		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenInConstrainedSpace.INSTANCE);
 		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenIndoors.INSTANCE);
 		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenIndoors.INSTANCE);
 		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenIndoors.INSTANCE);
