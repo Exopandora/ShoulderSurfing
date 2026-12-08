@@ -125,6 +125,10 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 	public static class ConstrainedSpace extends AbstractTemporaryFirstPersonStateHandler {
 		public static final ConstrainedSpace INSTANCE = new ConstrainedSpace();
 		
+		private ConstrainedSpace() {
+			super();
+		}
+		
 		@Override
 		protected boolean isEnabled() {
 			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
