@@ -15,17 +15,52 @@ public interface IPerspectiveConfig {
 	
 	boolean isPerspectivePersistent();
 	
-	boolean isTemporaryFirstPersonInConstrainedSpacesEnabled();
+	@Deprecated
+	default boolean isTemporaryFirstPersonInConstrainedSpacesEnabled() {
+		return this.isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
+	}
 	
-	int getTemporaryFirstPersonInConstrainedSpacesMinimumTime();
+	@Deprecated
+	default int getTemporaryFirstPersonInConstrainedSpacesMinimumTime() {
+		return this.getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();
+	}
 	
-	int getTemporaryFirstPersonInConstrainedSpacesAdditionalTime();
+	@Deprecated
+	default int getTemporaryFirstPersonInConstrainedSpacesAdditionalTime() {
+		return this.getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime();
+	}
 	
-	int getTemporaryFirstPersonInConstrainedSpacesCooldownTime();
+	@Deprecated
+	default int getTemporaryFirstPersonInConstrainedSpacesCooldownTime() {
+		return this.getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime();
+	}
 	
-	double getTemporaryFirstPersonOffsetXThreshold();
+	@Deprecated
+	default double getTemporaryFirstPersonOffsetXThreshold() {
+		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold();
+	}
 	
-	double getTemporaryFirstPersonOffsetYThreshold();
+	@Deprecated
+	default double getTemporaryFirstPersonOffsetYThreshold() {
+		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold();
+	}
 	
-	double getTemporaryFirstPersonOffsetZThreshold();
+	@Deprecated
+	default double getTemporaryFirstPersonOffsetZThreshold() {
+		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold();
+	}
+	
+	boolean isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
+	
+	int getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();
+	
+	int getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime();
+	
+	int getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime();
+	
+	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold();
+	
+	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold();
+	
+	double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold();
 }
