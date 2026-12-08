@@ -293,6 +293,17 @@
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.ceiling_size": "Ceiling size",
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.ceiling_size.tooltip": "The size of the ceiling in blocks that needs to exist above the player in order to be considered indoors.",
 
+  "${modId}.configuration.when_passenger.button": "Edit",
+  "${modId}.configuration.when_passenger": "When passenger",
+  "${modId}.configuration.when_passenger.tooltip": "Temporary first person settings when the player is a passenger.",
+
+  "${modId}.configuration.perspective.temporary_first_person.when_passenger.enabled": "Enabled",
+  "${modId}.configuration.perspective.temporary_first_person.when_passenger.enabled.tooltip": "Whether to temporarily switch to first person when the player is a passenger.",
+  "${modId}.configuration.perspective.temporary_first_person.when_passenger.minimum_time": "Minimum time",
+  "${modId}.configuration.perspective.temporary_first_person.when_passenger.minimum_time.tooltip": "The minium time in ticks temporary first person will be active when the player is a passenger.",
+  "${modId}.configuration.perspective.temporary_first_person.when_passenger.additional_time": "Additional time",
+  "${modId}.configuration.perspective.temporary_first_person.when_passenger.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after the player is no longer a passenger.",
+
   "${modId}.configuration.player.button": "Edit",
   "${modId}.configuration.player": "Player",
   "${modId}.configuration.player.tooltip": "Player settings.",
