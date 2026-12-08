@@ -248,7 +248,7 @@
   "${modId}.configuration.when_in_constrained_spaces.tooltip": "Temporary first person settings when in constrained spaces.",
 
   "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.enabled": "Enabled",
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.enabled.tooltip": "Whether to switch to first person perspective temporarily when entering areas with limited height. For example, small buildings or caves.",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.enabled.tooltip": "Whether to temporarily switch to first person perspective when entering areas with limited height. For example, small buildings or caves.",
   "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.minimum_time": "Minimum time",
   "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.minimum_time.tooltip": "The minium time in ticks the temporary first will be active when entering a constrained space.",
   "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.additional_time": "Additional time",
