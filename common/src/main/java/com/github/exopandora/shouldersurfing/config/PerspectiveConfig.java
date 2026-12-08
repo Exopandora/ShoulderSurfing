@@ -28,10 +28,10 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final IntValue temporaryFirstPersonWhenFallFlyingMinimumTime;
 	private final IntValue temporaryFirstPersonWhenFallFlyingAdditionalTime;
 	
-	private final BooleanValue isTemporaryFirstPersonWhenInConstrainedSpacesEnabled;
-	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesMinimumTime;
-	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesAdditionalTime;
-	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesCooldownTime;
+	private final BooleanValue isTemporaryFirstPersonWhenInConstrainedSpaceEnabled;
+	private final IntValue temporaryFirstPersonWhenInConstrainedSpaceMinimumTime;
+	private final IntValue temporaryFirstPersonWhenInConstrainedSpaceAdditionalTime;
+	private final IntValue temporaryFirstPersonWhenInConstrainedSpaceCooldownTime;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold;
@@ -116,26 +116,26 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.defineInRange("additional_time", 0, 0, Integer.MAX_VALUE);
 		
 		builder.pop();
-		builder.push("when_in_constrained_spaces");
+		builder.push("when_in_constrained_space");
 		
-		this.isTemporaryFirstPersonWhenInConstrainedSpacesEnabled = builder
+		this.isTemporaryFirstPersonWhenInConstrainedSpaceEnabled = builder
 			.comment("Whether to temporarily switch to first person perspective when entering areas with limited height. For example, small buildings or caves.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.enabled")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.enabled")
 			.define("enabled", false);
 		
-		this.temporaryFirstPersonWhenInConstrainedSpacesMinimumTime = builder
+		this.temporaryFirstPersonWhenInConstrainedSpaceMinimumTime = builder
 			.comment("The minium time in ticks temporary first person will be active when entering a constrained space.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.minimum_time")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.minimum_time")
 			.defineInRange("minimum_time", 60, 0, Integer.MAX_VALUE);
 		
-		this.temporaryFirstPersonWhenInConstrainedSpacesAdditionalTime = builder
+		this.temporaryFirstPersonWhenInConstrainedSpaceAdditionalTime = builder
 			.comment("The additional time in ticks the perspective will stay in temporary first person after leaving a constrained space.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.additional_time")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.additional_time")
 			.defineInRange("additional_time", 20, 0, Integer.MAX_VALUE);
 		
-		this.temporaryFirstPersonWhenInConstrainedSpacesCooldownTime = builder
+		this.temporaryFirstPersonWhenInConstrainedSpaceCooldownTime = builder
 			.comment("The time in ticks temporary first person will be on cooldown before it can be entered again.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.cooldown_time")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.cooldown_time")
 			.defineInRange("cooldown_time", 60, 0, Integer.MAX_VALUE);
 		
 		builder.push("offset_threshold");
@@ -273,22 +273,22 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	
 	@Override
 	public boolean isTemporaryFirstPersonWhenInConstrainedSpacesEnabled() {
-		return this.isTemporaryFirstPersonWhenInConstrainedSpacesEnabled.get();
+		return this.isTemporaryFirstPersonWhenInConstrainedSpaceEnabled.get();
 	}
 	
 	@Override
 	public int getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime() {
-		return this.temporaryFirstPersonWhenInConstrainedSpacesMinimumTime.get();
+		return this.temporaryFirstPersonWhenInConstrainedSpaceMinimumTime.get();
 	}
 	
 	@Override
 	public int getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime() {
-		return this.temporaryFirstPersonWhenInConstrainedSpacesAdditionalTime.get();
+		return this.temporaryFirstPersonWhenInConstrainedSpaceAdditionalTime.get();
 	}
 	
 	@Override
 	public int getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime() {
-		return this.temporaryFirstPersonWhenInConstrainedSpacesCooldownTime.get();
+		return this.temporaryFirstPersonWhenInConstrainedSpaceCooldownTime.get();
 	}
 	
 	@Override
