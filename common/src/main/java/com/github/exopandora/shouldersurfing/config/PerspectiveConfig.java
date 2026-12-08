@@ -164,17 +164,17 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 		
 		this.temporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold = builder
 			.comment("The x-axis camera offset threshold. When the x-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_x")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_x")
 			.defineInRange("offset_x", 0.1D, 0, Double.MAX_VALUE);
 		
 		this.temporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold = builder
 			.comment("The y-axis camera offset threshold. When the y-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_y")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_y")
 			.defineInRange("offset_y", 0.0D, 0, Double.MAX_VALUE);
 		
 		this.temporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold = builder
 			.comment("The z-axis camera offset threshold. When the z-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.")
-			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_z")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_z")
 			.defineInRange("offset_z", 0.1D, 0, Double.MAX_VALUE);
 		
 		builder.pop();
