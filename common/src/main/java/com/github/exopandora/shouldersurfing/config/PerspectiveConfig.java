@@ -20,6 +20,10 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final ConfigValue<Perspective> defaultPerspective;
 	private final BooleanValue isPerspectivePersistent;
 	
+	private final BooleanValue isTemporaryFirstPersonWhenAimingEnabled;
+	private final IntValue temporaryFirstPersonWhenAimingMinimumTime;
+	private final IntValue temporaryFirstPersonWhenAimingAdditionalTime;
+	
 	private final BooleanValue isTemporaryFirstPersonWhenFallFlyingEnabled;
 	private final IntValue temporaryFirstPersonWhenFallFlyingMinimumTime;
 	private final IntValue temporaryFirstPersonWhenFallFlyingAdditionalTime;
@@ -31,10 +35,6 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold;
-	
-	private final BooleanValue isTemporaryFirstPersonWhenAimingEnabled;
-	private final IntValue temporaryFirstPersonWhenAimingMinimumTime;
-	private final IntValue temporaryFirstPersonWhenAimingAdditionalTime;
 	
 	private final BooleanValue isTemporaryFirstPersonWhenIndoorsEnabled;
 	private final IntValue temporaryFirstPersonWhenIndoorsMinimumTime;
