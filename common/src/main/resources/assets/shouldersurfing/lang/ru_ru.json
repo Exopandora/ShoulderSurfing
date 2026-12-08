@@ -256,12 +256,12 @@
   "${modId}.configuration.offset_threshold": "Пороги смещения",
   "${modId}.configuration.offset_threshold.tooltip": "Настройки порогов смещения для временного вида от первого лица.",
 
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_x": "Порог смещения по X",
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_x.tooltip": "Порог смещения камеры по оси X. Когда смещение камеры по оси X опускается ниже заданного порога, перспектива переключается в режим временного вида от первого лица.",
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_y": "Порог смещения по Y",
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_y.tooltip": "Порог смещения камеры по оси Y. Когда смещение камеры по оси Y опускается ниже заданного порога, перспектива переключается в режим временного вида от первого лица.",
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_z": "Порог смещения по Z",
-  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_z.tooltip": "Порог смещения камеры по оси Z. Когда смещение камеры по оси Z опускается ниже заданного порога, перспектива переключается в режим временного вида от первого лица.",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_x": "Порог смещения по X",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_x.tooltip": "Порог смещения камеры по оси X. Когда смещение камеры по оси X опускается ниже заданного порога, перспектива переключается в режим временного вида от первого лица.",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_y": "Порог смещения по Y",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_y.tooltip": "Порог смещения камеры по оси Y. Когда смещение камеры по оси Y опускается ниже заданного порога, перспектива переключается в режим временного вида от первого лица.",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_z": "Порог смещения по Z",
+  "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_space.offset_threshold.offset_z.tooltip": "Порог смещения камеры по оси Z. Когда смещение камеры по оси Z опускается ниже заданного порога, перспектива переключается в режим временного вида от первого лица.",
 
   "${modId}.configuration.player.button": "Изменить",
   "${modId}.configuration.player": "Модель игрока",
