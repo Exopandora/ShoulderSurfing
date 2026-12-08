@@ -267,6 +267,21 @@
   "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_z": "z-offset threshold",
   "${modId}.configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_z.tooltip": "The z-axis camera offset threshold. When the z-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.",
 
+  "${modId}.configuration.when_indoors.button": "Edit",
+  "${modId}.configuration.when_indoors": "When indoors",
+  "${modId}.configuration.when_indoors.tooltip": "Temporary first person settings when indoors.",
+
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.enabled": "Enabled",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.enabled.tooltip": "Whether to temporarily switch to first person when indoors.",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.minimum_time": "Minimum time",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.minimum_time.tooltip": "The minium time in ticks temporary first person will be active when going indoors.",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.additional_time": "Additional time",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.additional_time.tooltip": "The additional time in ticks the perspective will stay in temporary first person after going outdoors.",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.cooldown_time": "Cooldown time",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.cooldown_time.tooltip": "The time in ticks temporary first person will be on cooldown before it can be entered again.",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.ceiling_size": "Ceiling size",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.ceiling_size.tooltip": "The size of the ceiling in blocks that needs to exist above the player in order to be considered indoors.",
+
   "${modId}.configuration.player.button": "Edit",
   "${modId}.configuration.player": "Player",
   "${modId}.configuration.player.tooltip": "Player settings.",
