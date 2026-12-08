@@ -51,6 +51,43 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 	}
 	
+	public static class WhenClimbing extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenClimbing INSTANCE = new WhenClimbing();
+		
+		private WhenClimbing() {
+			super();
+		}
+		
+		@Override
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenClimbingEnabled();
+		}
+		
+		@Override
+		protected boolean isTemporaryFirstPersonActive() {
+			var cameraEntity = Minecraft.getInstance().getCameraEntity();
+			if (cameraEntity instanceof LivingEntity living) {
+				return living.onClimbable();
+			}
+			return false;
+		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenClimbingMinimumTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenClimbingAdditionalTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return 0;
+		}
+	}
+	
 	public static class WhenFallFlying extends AbstractTemporaryFirstPersonStateHandler {
 		public static final WhenFallFlying INSTANCE = new WhenFallFlying();
 		

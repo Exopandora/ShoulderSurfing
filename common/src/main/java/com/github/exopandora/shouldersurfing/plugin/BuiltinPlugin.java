@@ -61,6 +61,9 @@ public class BuiltinPlugin implements IShoulderSurfingPlugin {
 		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
 		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
 		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
+		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenClimbing.INSTANCE);
+		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenClimbing.INSTANCE);
+		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenClimbing.INSTANCE);
 		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenFallFlying.INSTANCE);
 		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenFallFlying.INSTANCE);
 		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenFallFlying.INSTANCE);
