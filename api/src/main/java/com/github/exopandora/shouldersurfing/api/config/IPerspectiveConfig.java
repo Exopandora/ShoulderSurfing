@@ -51,6 +51,12 @@ public interface IPerspectiveConfig {
 		return this.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold();
 	}
 	
+	boolean isTemporaryFirstPersonWhenAimingEnabled();
+	
+	int getTemporaryFirstPersonWhenAimingMinimumTime();
+	
+	int getTemporaryFirstPersonWhenAimingAdditionalTime();
+	
 	boolean isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
 	
 	int getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();

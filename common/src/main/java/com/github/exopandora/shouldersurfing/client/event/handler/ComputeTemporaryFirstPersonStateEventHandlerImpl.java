@@ -17,18 +17,36 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
-	public enum WhenAiming implements ComputeTemporaryFirstPersonStateEventHandler {
-		INSTANCE;
+	public static class WhenAiming extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenAiming INSTANCE = new WhenAiming();
+		
+		private WhenAiming() {
+			super();
+		}
 		
 		@Override
-		public void handle(ComputeTemporaryFirstPersonStateEvent event) {
-			if (!event.getResult()) {
-				var result = switch (Config.CLIENT.getCrosshairConfig().getCrosshairType()) {
-					case STATIC_WITH_1PP, DYNAMIC_WITH_1PP -> IShoulderSurfing.getInstance().isAiming();
-					default -> false;
-				};
-				event.setResult(result);
-			}
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenAimingEnabled();
+		}
+		
+		@Override
+		protected boolean isTemporaryFirstPersonActive() {
+			return IShoulderSurfing.getInstance().isAiming();
+		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenAimingMinimumTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenAimingAdditionalTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return 0;
 		}
 	}
 	

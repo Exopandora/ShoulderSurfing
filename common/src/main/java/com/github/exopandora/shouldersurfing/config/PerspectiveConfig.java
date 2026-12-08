@@ -19,6 +19,7 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final BooleanValue isThirdPersonBackEnabled;
 	private final ConfigValue<Perspective> defaultPerspective;
 	private final BooleanValue isPerspectivePersistent;
+	
 	private final BooleanValue isTemporaryFirstPersonWhenInConstrainedSpacesEnabled;
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesMinimumTime;
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpacesAdditionalTime;
@@ -26,6 +27,11 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold;
 	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold;
+	
+	private final BooleanValue isTemporaryFirstPersonWhenAimingEnabled;
+	private final IntValue temporaryFirstPersonWhenAimingMinimumTime;
+	private final IntValue temporaryFirstPersonWhenAimingAdditionalTime;
+	
 	private final BooleanValue isTemporaryFirstPersonWhenIndoorsEnabled;
 	private final IntValue temporaryFirstPersonWhenIndoorsMinimumTime;
 	private final IntValue temporaryFirstPersonWhenIndoorsAdditionalTime;
@@ -66,6 +72,24 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.define("third_person_back_enabled", true);
 		
 		builder.push("temporary_first_person");
+		builder.push("when_aiming");
+		
+		this.isTemporaryFirstPersonWhenAimingEnabled = builder
+			.comment("Whether to temporarily switch to first person when aiming.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_aiming.enabled")
+			.define("enabled", false);
+		
+		this.temporaryFirstPersonWhenAimingMinimumTime = builder
+			.comment("The minium time in ticks temporary first person will be active when aiming.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_aiming.minimum_time")
+			.defineInRange("minimum_time", 60, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenAimingAdditionalTime = builder
+			.comment("The additional time in ticks the perspective will stay in temporary first person after aiming.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_aiming.additional_time")
+			.defineInRange("additional_time", 20, 0, Integer.MAX_VALUE);
+		
+		builder.pop();
 		builder.push("when_in_constrained_spaces");
 		
 		this.isTemporaryFirstPersonWhenInConstrainedSpacesEnabled = builder
@@ -107,7 +131,6 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 		
 		builder.pop();
 		builder.pop();
-		
 		builder.push("when_indoors");
 		
 		this.isTemporaryFirstPersonWhenIndoorsEnabled = builder
@@ -172,6 +195,21 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public boolean isPerspectivePersistent() {
 		return this.isPerspectivePersistent.get();
+	}
+	
+	@Override
+	public boolean isTemporaryFirstPersonWhenAimingEnabled() {
+		return this.isTemporaryFirstPersonWhenAimingEnabled.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenAimingMinimumTime() {
+		return this.temporaryFirstPersonWhenAimingMinimumTime.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenAimingAdditionalTime() {
+		return this.temporaryFirstPersonWhenAimingAdditionalTime.get();
 	}
 	
 	@Override
