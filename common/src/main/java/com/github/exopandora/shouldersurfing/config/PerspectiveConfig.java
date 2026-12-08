@@ -36,9 +36,9 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpaceMinimumTime;
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpaceAdditionalTime;
 	private final IntValue temporaryFirstPersonWhenInConstrainedSpaceCooldownTime;
-	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold;
-	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold;
-	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold;
+	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold;
+	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold;
+	private final DoubleValue temporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold;
 	
 	private final BooleanValue isTemporaryFirstPersonWhenIndoorsEnabled;
 	private final IntValue temporaryFirstPersonWhenIndoorsMinimumTime;
@@ -162,17 +162,17 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 		
 		builder.push("offset_threshold");
 		
-		this.temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold = builder
+		this.temporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold = builder
 			.comment("The x-axis camera offset threshold. When the x-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_x")
 			.defineInRange("offset_x", 0.1D, 0, Double.MAX_VALUE);
 		
-		this.temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold = builder
+		this.temporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold = builder
 			.comment("The y-axis camera offset threshold. When the y-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_y")
 			.defineInRange("offset_y", 0.0D, 0, Double.MAX_VALUE);
 		
-		this.temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold = builder
+		this.temporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold = builder
 			.comment("The z-axis camera offset threshold. When the z-axis camera offset falls below the configured threshold, the perspective will switch to temporary first person.")
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_in_constrained_spaces.offset_threshold.offset_z")
 			.defineInRange("offset_z", 0.1D, 0, Double.MAX_VALUE);
@@ -309,38 +309,38 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	}
 	
 	@Override
-	public boolean isTemporaryFirstPersonWhenInConstrainedSpacesEnabled() {
+	public boolean isTemporaryFirstPersonWhenInConstrainedSpaceEnabled() {
 		return this.isTemporaryFirstPersonWhenInConstrainedSpaceEnabled.get();
 	}
 	
 	@Override
-	public int getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime() {
+	public int getTemporaryFirstPersonWhenInConstrainedSpaceMinimumTime() {
 		return this.temporaryFirstPersonWhenInConstrainedSpaceMinimumTime.get();
 	}
 	
 	@Override
-	public int getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime() {
+	public int getTemporaryFirstPersonWhenInConstrainedSpaceAdditionalTime() {
 		return this.temporaryFirstPersonWhenInConstrainedSpaceAdditionalTime.get();
 	}
 	
 	@Override
-	public int getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime() {
+	public int getTemporaryFirstPersonWhenInConstrainedSpaceCooldownTime() {
 		return this.temporaryFirstPersonWhenInConstrainedSpaceCooldownTime.get();
 	}
 	
 	@Override
-	public double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold() {
-		return this.temporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold.get();
+	public double getTemporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold() {
+		return this.temporaryFirstPersonWhenInConstrainedSpaceOffsetXThreshold.get();
 	}
 	
 	@Override
-	public double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold() {
-		return this.temporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold.get();
+	public double getTemporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold() {
+		return this.temporaryFirstPersonWhenInConstrainedSpaceOffsetYThreshold.get();
 	}
 	
 	@Override
-	public double getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold() {
-		return this.temporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold.get();
+	public double getTemporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold() {
+		return this.temporaryFirstPersonWhenInConstrainedSpaceOffsetZThreshold.get();
 	}
 	
 	@Override
