@@ -125,6 +125,63 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 	}
 	
+	public static class WhenInConstrainedSpaces extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenInConstrainedSpaces INSTANCE = new WhenInConstrainedSpaces();
+		
+		private WhenInConstrainedSpaces() {
+			super();
+		}
+		
+		@Override
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
+		}
+		
+		@Override
+		protected boolean isTemporaryFirstPersonActive() {
+			IShoulderSurfingCamera camera = IShoulderSurfing.getInstance().getCamera();
+			var perspectiveConfig = Config.CLIENT.getPerspectiveConfig();
+			var cameraConfig = Config.CLIENT.getCameraConfig();
+			var thresholdX = Math.min(
+				perspectiveConfig.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold(),
+				Math.abs(cameraConfig.getOffsetX()) - 0.0001
+			);
+			var renderOffsetX = Math.abs(camera.getRenderOffset().x);
+			if (renderOffsetX < thresholdX) {
+				return true;
+			}
+			var thresholdY = Math.min(
+				perspectiveConfig.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold(),
+				Math.abs(cameraConfig.getOffsetY()) - 0.0001
+			);
+			var renderOffsetY = Math.abs(camera.getRenderOffset().y);
+			if (renderOffsetY < thresholdY) {
+				return true;
+			}
+			var thresholdZ = Math.min(
+				perspectiveConfig.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold(),
+				Math.abs(cameraConfig.getOffsetZ()) - 0.0001
+			);
+			var renderOffsetZ = Math.abs(camera.getRenderOffset().z);
+			return renderOffsetZ < thresholdZ;
+		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime();
+		}
+	}
+	
 	public static class WhenIndoors extends AbstractTemporaryFirstPersonStateHandler {
 		public static final WhenIndoors INSTANCE = new WhenIndoors();
 		
@@ -194,63 +251,6 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		@Override
 		protected int getAdditionalTime() {
 			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsAdditionalTime();
-		}
-	}
-	
-	public static class WhenInConstrainedSpaces extends AbstractTemporaryFirstPersonStateHandler {
-		public static final WhenInConstrainedSpaces INSTANCE = new WhenInConstrainedSpaces();
-		
-		private WhenInConstrainedSpaces() {
-			super();
-		}
-		
-		@Override
-		protected boolean isEnabled() {
-			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenInConstrainedSpacesEnabled();
-		}
-		
-		@Override
-		protected boolean isTemporaryFirstPersonActive() {
-			IShoulderSurfingCamera camera = IShoulderSurfing.getInstance().getCamera();
-			var perspectiveConfig = Config.CLIENT.getPerspectiveConfig();
-			var cameraConfig = Config.CLIENT.getCameraConfig();
-			var thresholdX = Math.min(
-				perspectiveConfig.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetXThreshold(),
-				Math.abs(cameraConfig.getOffsetX()) - 0.0001
-			);
-			var renderOffsetX = Math.abs(camera.getRenderOffset().x);
-			if (renderOffsetX < thresholdX) {
-				return true;
-			}
-			var thresholdY = Math.min(
-				perspectiveConfig.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetYThreshold(),
-				Math.abs(cameraConfig.getOffsetY()) - 0.0001
-			);
-			var renderOffsetY = Math.abs(camera.getRenderOffset().y);
-			if (renderOffsetY < thresholdY) {
-				return true;
-			}
-			var thresholdZ = Math.min(
-				perspectiveConfig.getTemporaryFirstPersonWhenInConstrainedSpacesOffsetZThreshold(),
-				Math.abs(cameraConfig.getOffsetZ()) - 0.0001
-			);
-			var renderOffsetZ = Math.abs(camera.getRenderOffset().z);
-			return renderOffsetZ < thresholdZ;
-		}
-		
-		@Override
-		protected int getMinimumTime() {
-			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenInConstrainedSpacesMinimumTime();
-		}
-		
-		@Override
-		protected int getCooldownTime() {
-			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenInConstrainedSpacesCooldownTime();
-		}
-		
-		@Override
-		protected int getAdditionalTime() {
-			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenInConstrainedSpacesAdditionalTime();
 		}
 	}
 	
