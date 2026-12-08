@@ -80,4 +80,10 @@ public interface IPerspectiveConfig {
 	int getTemporaryFirstPersonWhenIndoorsCooldownTime();
 	
 	CeilingSize getTemporaryFirstPersonWhenIndoorsCeilingSize();
+	
+	boolean isTemporaryFirstPersonWhenPassengerEnabled();
+	
+	int getTemporaryFirstPersonWhenPassengerMinimumTime();
+	
+	int getTemporaryFirstPersonWhenPassengerAdditionalTime();
 }
