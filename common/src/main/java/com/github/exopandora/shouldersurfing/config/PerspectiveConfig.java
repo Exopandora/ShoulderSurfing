@@ -38,6 +38,10 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final IntValue temporaryFirstPersonWhenIndoorsCooldownTime;
 	private final EnumValue<CeilingSize> temporaryFirstPersonWhenIndoorsCeilingSize;
 	
+	private final BooleanValue isTemporaryFirstPersonWhenPassengerEnabled;
+	private final IntValue temporaryFirstPersonWhenPassengerMinimumTime;
+	private final IntValue temporaryFirstPersonWhenPassengerAdditionalTime;
+	
 	protected PerspectiveConfig(ModConfigSpec.Builder builder) {
 		builder.push("perspective");
 		
@@ -159,6 +163,24 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.defineEnum("ceiling_size", CeilingSize.SIZE_3X3, CeilingSize.values());
 		
 		builder.pop();
+		builder.push("when_passenger");
+		
+		this.isTemporaryFirstPersonWhenPassengerEnabled = builder
+			.comment("Whether to temporarily switch to first person when the player is a passenger.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_passenger.enabled")
+			.define("enabled", false);
+		
+		this.temporaryFirstPersonWhenPassengerMinimumTime = builder
+			.comment("The minium time in ticks temporary first person will be active when the player is a passenger.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_passenger.minimum_time")
+			.defineInRange("minimum_time", 0, 0, Integer.MAX_VALUE);
+		
+		this.temporaryFirstPersonWhenPassengerAdditionalTime = builder
+			.comment("The additional time in ticks the perspective will stay in temporary first person after the player is no longer a passenger.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_passenger.additional_time")
+			.defineInRange("additional_time", 0, 0, Integer.MAX_VALUE);
+		
+		builder.pop();
 		builder.pop();
 		builder.pop();
 	}
@@ -270,5 +292,20 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public CeilingSize getTemporaryFirstPersonWhenIndoorsCeilingSize() {
 		return this.temporaryFirstPersonWhenIndoorsCeilingSize.get();
+	}
+	
+	@Override
+	public boolean isTemporaryFirstPersonWhenPassengerEnabled() {
+		return this.isTemporaryFirstPersonWhenPassengerEnabled.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenPassengerMinimumTime() {
+		return this.temporaryFirstPersonWhenPassengerMinimumTime.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenPassengerAdditionalTime() {
+		return this.temporaryFirstPersonWhenPassengerAdditionalTime.get();
 	}
 }

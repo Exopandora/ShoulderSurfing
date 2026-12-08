@@ -179,6 +179,43 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 	}
 	
+	public static class WhenPassenger extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenPassenger INSTANCE = new WhenPassenger();
+		
+		private WhenPassenger() {
+			super();
+		}
+		
+		@Override
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonWhenPassengerEnabled();
+		}
+		
+		@Override
+		protected boolean isTemporaryFirstPersonActive() {
+			var cameraEntity = Minecraft.getInstance().getCameraEntity();
+			if (cameraEntity != null) {
+				return cameraEntity.isPassenger();
+			}
+			return false;
+		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenPassengerMinimumTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenPassengerAdditionalTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return 0;
+		}
+	}
+	
 	private abstract static class AbstractTemporaryFirstPersonStateHandler implements ComputeTemporaryFirstPersonStateEventHandler, PerspectiveChangedEventHandler, TickEventHandler {
 		private boolean isTemporaryFirstPersonActive;
 		private int minimumTimeRemaining;
