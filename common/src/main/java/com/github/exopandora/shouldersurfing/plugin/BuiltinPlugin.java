@@ -57,7 +57,9 @@ public class BuiltinPlugin implements IShoulderSurfingPlugin {
 		eventBus.register(-3000, ComputeTargetCameraOffsetEventHandlerImpl.CenterWhenLookingDown.INSTANCE);
 		eventBus.register(2000, ComputeTargetCameraOffsetEventHandlerImpl.DynamicOffsets.INSTANCE);
 		eventBus.register(4000, ComputeTargetCameraOffsetEventHandlerImpl.OffsetLimits.INSTANCE);
-		eventBus.register(ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
+		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
+		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
+		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.WhenAiming.INSTANCE);
 		eventBus.register((ComputeTemporaryFirstPersonStateEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.ConstrainedSpace.INSTANCE);
 		eventBus.register((PerspectiveChangedEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.ConstrainedSpace.INSTANCE);
 		eventBus.register((TickEventHandler) ComputeTemporaryFirstPersonStateEventHandlerImpl.ConstrainedSpace.INSTANCE);

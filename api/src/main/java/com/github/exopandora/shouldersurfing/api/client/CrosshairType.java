@@ -3,9 +3,7 @@ package com.github.exopandora.shouldersurfing.api.client;
 public enum CrosshairType {
 	ADAPTIVE(false),
 	DYNAMIC(false),
-	STATIC(true),
-	STATIC_WITH_1PP(true),
-	DYNAMIC_WITH_1PP(false);
+	STATIC(true);
 	
 	private final boolean isAimingDecoupled;
 	
