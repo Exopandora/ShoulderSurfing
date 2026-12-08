@@ -122,10 +122,10 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 	}
 	
-	public static class ConstrainedSpace extends AbstractTemporaryFirstPersonStateHandler {
-		public static final ConstrainedSpace INSTANCE = new ConstrainedSpace();
+	public static class WhenInConstrainedSpaces extends AbstractTemporaryFirstPersonStateHandler {
+		public static final WhenInConstrainedSpaces INSTANCE = new WhenInConstrainedSpaces();
 		
-		private ConstrainedSpace() {
+		private WhenInConstrainedSpaces() {
 			super();
 		}
 		
