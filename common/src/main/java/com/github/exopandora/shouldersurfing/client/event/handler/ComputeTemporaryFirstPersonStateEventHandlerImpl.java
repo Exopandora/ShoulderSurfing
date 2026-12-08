@@ -27,61 +27,17 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 	}
 	
-	public enum ConstrainedSpace implements ComputeTemporaryFirstPersonStateEventHandler, PerspectiveChangedEventHandler, TickEventHandler {
-		INSTANCE;
-		
-		private boolean isSpaceConstrained;
-		private int minimumTime;
-		private int additionalTime;
-		private int cooldownTime;
+	public static class ConstrainedSpace extends AbstractTemporaryFirstPersonStateHandler {
+		public static final ConstrainedSpace INSTANCE = new ConstrainedSpace();
 		
 		@Override
-		public void handle(ComputeTemporaryFirstPersonStateEvent event) {
-			if (!event.getResult()) {
-				event.setResult((this.isSpaceConstrained || this.additionalTime > 0 || this.minimumTime > 0) && this.cooldownTime == 0);
-			}
+		protected boolean isEnabled() {
+			return Config.CLIENT.getPerspectiveConfig().isTemporaryFirstPersonInConstrainedSpacesEnabled();
 		}
 		
 		@Override
-		public void handle(TickEvent event) {
-			var perspectiveConfig = Config.CLIENT.getPerspectiveConfig();
-			if (perspectiveConfig.isTemporaryFirstPersonInConstrainedSpacesEnabled()) {
-				var camera = IShoulderSurfing.getInstance().getCamera();
-				this.isSpaceConstrained = isSpaceConstrained(camera);
-				if (this.isSpaceConstrained) {
-					this.additionalTime = perspectiveConfig.getTemporaryFirstPersonInConstrainedSpacesAdditionalTime();
-				} else if (this.additionalTime > 0) {
-					this.additionalTime--;
-				}
-				if (this.minimumTime > 0) {
-					this.minimumTime--;
-				}
-				if (this.cooldownTime > 0) {
-					this.cooldownTime--;
-				}
-			} else {
-				this.isSpaceConstrained = false;
-				this.additionalTime = 0;
-				this.cooldownTime = 0;
-				this.minimumTime = 0;
-			}
-		}
-		
-		@Override
-		public void handle(PerspectiveChangedEvent event) {
-			if (IShoulderSurfing.getInstance().isTemporaryFirstPerson()) {
-				var perspectiveConfig = Config.CLIENT.getPerspectiveConfig();
-				if (event.getPerspective() != Perspective.FIRST_PERSON) {
-					this.cooldownTime = perspectiveConfig.getTemporaryFirstPersonInConstrainedSpacesCooldownTime();
-					this.additionalTime = 0;
-					this.minimumTime = 0;
-				} else if (this.isSpaceConstrained) {
-					this.minimumTime = perspectiveConfig.getTemporaryFirstPersonInConstrainedSpacesMinimumTime();
-				}
-			}
-		}
-		
-		private static boolean isSpaceConstrained(IShoulderSurfingCamera camera) {
+		protected boolean isTemporaryFirstPersonActive() {
+			IShoulderSurfingCamera camera = IShoulderSurfing.getInstance().getCamera();
 			var perspectiveConfig = Config.CLIENT.getPerspectiveConfig();
 			var cameraConfig = Config.CLIENT.getCameraConfig();
 			var thresholdX = Math.min(perspectiveConfig.getTemporaryFirstPersonOffsetXThreshold(), Math.abs(cameraConfig.getOffsetX()) - 0.0001);
@@ -98,5 +54,83 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 			var renderOffsetZ = Math.abs(camera.getRenderOffset().z);
 			return renderOffsetZ < thresholdZ;
 		}
+		
+		@Override
+		protected int getMinimumTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonInConstrainedSpacesMinimumTime();
+		}
+		
+		@Override
+		protected int getCooldownTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonInConstrainedSpacesCooldownTime();
+		}
+		
+		@Override
+		protected int getAdditionalTime() {
+			return Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonInConstrainedSpacesAdditionalTime();
+		}
+	}
+	
+	private abstract static class AbstractTemporaryFirstPersonStateHandler implements ComputeTemporaryFirstPersonStateEventHandler, PerspectiveChangedEventHandler, TickEventHandler {
+		private boolean isTemporaryFirstPersonActive;
+		private int minimumTimeRemaining;
+		private int additionalTimeRemaining;
+		private int cooldownTimeRemaining;
+		
+		@Override
+		public void handle(ComputeTemporaryFirstPersonStateEvent event) {
+			if (!event.getResult()) {
+				event.setResult(
+					(this.isTemporaryFirstPersonActive || this.additionalTimeRemaining > 0 || this.minimumTimeRemaining > 0)
+						&& this.cooldownTimeRemaining == 0
+				);
+			}
+		}
+		
+		@Override
+		public void handle(TickEvent event) {
+			if (this.isEnabled()) {
+				this.isTemporaryFirstPersonActive = this.isTemporaryFirstPersonActive();
+				if (this.isTemporaryFirstPersonActive) {
+					this.additionalTimeRemaining = this.getAdditionalTime();
+				} else if (this.additionalTimeRemaining > 0) {
+					this.additionalTimeRemaining--;
+				}
+				if (this.minimumTimeRemaining > 0) {
+					this.minimumTimeRemaining--;
+				}
+				if (this.cooldownTimeRemaining > 0) {
+					this.cooldownTimeRemaining--;
+				}
+			} else {
+				this.isTemporaryFirstPersonActive = false;
+				this.additionalTimeRemaining = 0;
+				this.cooldownTimeRemaining = 0;
+				this.minimumTimeRemaining = 0;
+			}
+		}
+		
+		@Override
+		public void handle(PerspectiveChangedEvent event) {
+			if (IShoulderSurfing.getInstance().isTemporaryFirstPerson()) {
+				if (event.getPerspective() != Perspective.FIRST_PERSON) {
+					this.cooldownTimeRemaining = this.getCooldownTime();
+					this.additionalTimeRemaining = 0;
+					this.minimumTimeRemaining = 0;
+				} else if (this.isTemporaryFirstPersonActive) {
+					this.minimumTimeRemaining = this.getMinimumTime();
+				}
+			}
+		}
+		
+		protected abstract boolean isEnabled();
+		
+		protected abstract boolean isTemporaryFirstPersonActive();
+		
+		protected abstract int getMinimumTime();
+		
+		protected abstract int getCooldownTime();
+		
+		protected abstract int getAdditionalTime();
 	}
 }
