@@ -16,6 +16,7 @@ import net.neoforged.neoforge.common.ModConfigSpec.DoubleValue;
 import net.neoforged.neoforge.common.ModConfigSpec.IntValue;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +47,7 @@ public class CrosshairConfig implements ICrosshairConfig {
 		this.crosshairType = builder
 			.comment("Crosshair type to use for shoulder surfing.")
 			.translation(MOD_ID + ".configuration.crosshair.crosshair_type")
-			.defineEnum("crosshair_type", CrosshairType.STATIC, CrosshairType.values());
+			.defineEnum("crosshair_type", CrosshairType.STATIC, Arrays.asList(CrosshairType.ADAPTIVE, CrosshairType.DYNAMIC, CrosshairType.STATIC));
 		
 		this.adaptiveCrosshairHoldItems = builder
 			.comment("Items that when held, trigger the dynamic crosshair in adaptive mode. This config option supports regular expressions. Example: 'minecraft:.*sword' matches 'minecraft:wooden_sword' and 'minecraft:netherite_sword'.")

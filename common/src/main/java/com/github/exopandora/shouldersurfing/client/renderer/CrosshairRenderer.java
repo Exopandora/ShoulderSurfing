@@ -175,7 +175,7 @@ public class CrosshairRenderer implements ICrosshairRenderer {
 		return switch (Config.CLIENT.getCrosshairConfig().getCrosshairType()) {
 			case ADAPTIVE -> instance.isAiming();
 			case DYNAMIC -> cameraEntity instanceof Player player && !player.isScoping();
-			case STATIC -> false;
+			default -> false;
 		};
 	}
 	
