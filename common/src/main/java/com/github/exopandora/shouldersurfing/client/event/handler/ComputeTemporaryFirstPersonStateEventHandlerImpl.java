@@ -192,7 +192,9 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 				var maxY = level.getMaxBuildHeight();
 				var minZ = eyePos.getZ() - ceilingRadius;
 				var maxZ = eyePos.getZ() + ceilingRadius + 1;
-				return hasCeiling(level, minX, minY, minZ, maxX, maxY, maxZ);
+				if (minY <= maxY) {
+					return hasCeiling(level, minX, minY, minZ, maxX, maxY, maxZ);
+				}
 			}
 			return false;
 		}
@@ -209,7 +211,7 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 		
 		private static boolean hasColumnCollision(Level level, int x, int z, int minY, int maxY) {
-			for (var y = minY; y < maxY; y++) {
+			for (var y = minY; y <= maxY; y++) {
 				var pos = new BlockPos(x, y, z);
 				var blockState = level.getBlockState(pos);
 				if (hasCollision(blockState, level, pos)) {
