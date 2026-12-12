@@ -1,21 +1,22 @@
 package com.github.exopandora.shouldersurfing.compat.iris;
 
 import com.github.exopandora.shouldersurfing.client.renderer.ShoulderSurfingRenderPipelines;
+import com.github.exopandora.shouldersurfing.client.renderer.pipeline.variant.EntityRenderPipelineVariantExtensions;
+import net.irisshaders.iris.api.v0.IrisApi;
 import net.irisshaders.iris.pipeline.IrisPipelines;
 import net.irisshaders.iris.pipeline.programs.ShaderKey;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 
 public class IrisCompat {
 	public static void assignPipelines() {
-		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.ARMOR_TRANSLUCENT_NO_CULL, ShaderKey.ENTITIES_TRANSLUCENT);
-		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.ARMOR_TRANSLUCENT_NO_CULL_GLINT, ShaderKey.ENTITIES_TRANSLUCENT_GLINT);
-		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.ARMOR_TRIM_TRANSLUCENT, ShaderKey.ENTITIES_TRANSLUCENT);
-		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.ARMOR_DECAL_TRANSLUCENT_NO_CULL, ShaderKey.ENTITIES_TRANSLUCENT);
-		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.GLINT_TRANSLUCENT, ShaderKey.GLINT);
+		IrisPipelines.assignPipeline(RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRANSLUCENT_NO_CULL, null)), ShaderKey.ENTITIES_TRANSLUCENT);
+		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.armorTranslucentNoCullGlint(null), ShaderKey.ENTITIES_TRANSLUCENT_GLINT);
+		IrisPipelines.assignPipeline(RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRIM_TRANSLUCENT_DECAL, null)), ShaderKey.ENTITIES_TRANSLUCENT);
+		IrisPipelines.assignPipeline(ShoulderSurfingRenderPipelines.trimmedArmorGlintTranslucent(null), ShaderKey.GLINT);
 		
-		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.ARMOR_TRANSLUCENT_NO_CULL, ShaderKey.SHADOW_ENTITIES_CUTOUT);
-		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.ARMOR_TRANSLUCENT_NO_CULL_GLINT, ShaderKey.SHADOW_ENTITIES_CUTOUT);
-		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.ARMOR_TRIM_TRANSLUCENT, ShaderKey.SHADOW_ENTITIES_CUTOUT);
-		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.ARMOR_DECAL_TRANSLUCENT_NO_CULL, ShaderKey.SHADOW_ENTITIES_CUTOUT);
-		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.GLINT_TRANSLUCENT, ShaderKey.SHADOW_ENTITIES_CUTOUT);
+		IrisPipelines.assignPipelineShadow(RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRANSLUCENT_NO_CULL, null)), ShaderKey.SHADOW_ENTITIES_CUTOUT);
+		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.armorTranslucentNoCullGlint(null), ShaderKey.SHADOW_ENTITIES_CUTOUT);
+		IrisPipelines.assignPipelineShadow(RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRIM_TRANSLUCENT_DECAL, null)), ShaderKey.SHADOW_ENTITIES_CUTOUT);
+		IrisPipelines.assignPipelineShadow(ShoulderSurfingRenderPipelines.trimmedArmorGlintTranslucent(null), ShaderKey.SHADOW_ENTITIES_CUTOUT);
 	}
 }

@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[66,)"
+loaderVersion = "[67,)"
 license = "MIT"
 clientSideOnly = true
 
@@ -20,13 +20,13 @@ incompatibleMods = ["betterthirdperson", "customcameraview", "nimble"]
 [[dependencies.${modId}]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.${modId}]]
 modId = "forgeconfigapiport"
 mandatory = true
-versionRange = "[26.3,)"
-ordering = "NONE"
+versionRange = "[26.4,)"
+ordering = "AFTER"
 side = "CLIENT"

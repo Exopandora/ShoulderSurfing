@@ -3,10 +3,9 @@ package com.github.exopandora.shouldersurfing.client.gui;
 import com.github.exopandora.shouldersurfing.ShoulderSurfingCommon;
 import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing;
 import com.github.exopandora.shouldersurfing.api.client.gui.MapOverlayAnchor;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -24,7 +23,7 @@ public class MapOverlayRenderer {
 	private static final float MAP_SIZE = 142F;
 	private static final float BACKGROUND_SCALE = MAP_SIZE / 128F;
 	
-	public static void extractMapOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public static void extractMapOverlay(GuiGraphicsExtractor graphics) {
 		var instance = IShoulderSurfing.getInstance();
 		if (!instance.isShoulderSurfing()) {
 			return;
@@ -91,7 +90,7 @@ public class MapOverlayRenderer {
 			
 			graphics.pose().pushMatrix();
 			graphics.pose().scale(BACKGROUND_SCALE, BACKGROUND_SCALE);
-			graphics.blit(RenderPipelines.GUI_TEXTURED, MAP_BACKGROUND_CHECKERBOARD, 0, 0, 0, 0, 128, 128, 128, 128);
+			graphics.blit(GuiPipeline.TEXTURED, MAP_BACKGROUND_CHECKERBOARD, 0, 0, 0, 0, 128, 128, 128, 128);
 			graphics.pose().popMatrix();
 			
 			graphics.pose().translate(7, 7);

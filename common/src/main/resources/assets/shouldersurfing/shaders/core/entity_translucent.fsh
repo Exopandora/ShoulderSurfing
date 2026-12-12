@@ -10,9 +10,9 @@
 
 uniform sampler2D Sampler0;
 
-#ifdef DISSOLVE
-uniform sampler2D DissolveMaskSampler;
-#endif
+// #ifdef DISSOLVE
+// uniform sampler2D DissolveMaskSampler;
+// #endif
 
 #ifdef GLINT
 uniform sampler2D GlintSampler;
@@ -45,6 +45,10 @@ layout(location = 0) out vec4 fragColor;
 #endif
 
 vec4 calculateFinalColor(vec4 color) {
+    // #ifndef NO_OVERLAY
+    // color.rgb = mix(overlayColor.rgb, color.rgb, overlayColor.a);
+    // #endif
+
     #ifndef EMISSIVE
     color *= lightMapColor;
     #endif
@@ -55,14 +59,13 @@ vec4 calculateFinalColor(vec4 color) {
     color.rgb += glintColor.rgb * glintColor.rgb;
     #endif
 
+    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+
     #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);
-    vec4 fogColor = vec4(FogColor.rgb * color.a, FogColor.a);
-    #else
-    vec4 fogColor = FogColor;
     #endif
 
-    return apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, fogColor);
+    return color;
 }
 
 void main() {
@@ -85,6 +88,10 @@ void main() {
     #endif
 
     color *= faceVertexColor * ColorModulator;
+
+    // #ifdef GLINT
+    // color.a = max(color.a, GlintAlpha);
+    // #endif
 
     #ifdef OIT_ALPHA_ONLY
     executeAlphaOnlyPhase(gl_FragCoord.z, color.a);

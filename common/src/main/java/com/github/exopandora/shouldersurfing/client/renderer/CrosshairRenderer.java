@@ -8,12 +8,11 @@ import com.github.exopandora.shouldersurfing.api.math.Vec2f;
 import com.github.exopandora.shouldersurfing.client.ShoulderSurfing;
 import com.github.exopandora.shouldersurfing.config.Config;
 import com.github.exopandora.shouldersurfing.mixin.HudAccessor;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -99,18 +98,18 @@ public class CrosshairRenderer implements ICrosshairRenderer {
 	}
 	
 	private void renderObstructionCrosshair(GuiGraphicsExtractor guiGraphics) {
-		this.renderCustomCrosshair(guiGraphics, OBSTRUCTED_CROSSHAIR_SPRITE, RenderPipelines.CROSSHAIR);
-		this.renderCustomCrosshair(guiGraphics, OBSTRUCTED_CROSSHAIR_CROSS_SPRITE, RenderPipelines.GUI_TEXTURED);
+		this.renderCustomCrosshair(guiGraphics, OBSTRUCTED_CROSSHAIR_SPRITE, GuiPipeline.CROSSHAIR);
+		this.renderCustomCrosshair(guiGraphics, OBSTRUCTED_CROSSHAIR_CROSS_SPRITE, GuiPipeline.TEXTURED);
 	}
 	
 	private void renderObstructionIndicator(GuiGraphicsExtractor guiGraphics) {
-		this.renderCustomCrosshair(guiGraphics, OBSTRUCTION_INDICATOR_SPRITE, RenderPipelines.CROSSHAIR);
+		this.renderCustomCrosshair(guiGraphics, OBSTRUCTION_INDICATOR_SPRITE, GuiPipeline.CROSSHAIR);
 	}
 	
-	private void renderCustomCrosshair(GuiGraphicsExtractor guiGraphics, Identifier sprite, RenderPipeline renderPipeline) {
+	private void renderCustomCrosshair(GuiGraphicsExtractor guiGraphics, Identifier sprite, GuiPipeline guiPipeline) {
 		var minecraft = Minecraft.getInstance();
 		if (minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || ((HudAccessor) minecraft.gui.hud).invokeCanRenderCrosshairForSpectator(minecraft.hitResult)) {
-			guiGraphics.blitSprite(renderPipeline, sprite, (guiGraphics.guiWidth() - 15) / 2, (guiGraphics.guiHeight() - 15) / 2, 15, 15);
+			guiGraphics.blitSprite(guiPipeline, sprite, (guiGraphics.guiWidth() - 15) / 2, (guiGraphics.guiHeight() - 15) / 2, 15, 15);
 		}
 	}
 	

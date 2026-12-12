@@ -1,7 +1,6 @@
 package com.github.exopandora.shouldersurfing.fabric.mixin;
 
 import com.github.exopandora.shouldersurfing.client.ShoulderSurfing;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +15,7 @@ class HudMixin {
 		at = @At("HEAD"),
 		cancellable = true
 	)
-	private void preRenderCrosshair(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void preRenderCrosshair(final GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		var crosshairRenderer = ShoulderSurfing.getInstance().getCrosshairRenderer();
 		if (crosshairRenderer.isCrosshairVisible()) {
 			crosshairRenderer.preRenderCrosshair(guiGraphics);
@@ -29,7 +28,7 @@ class HudMixin {
 		method = "extractCrosshair",
 		at = @At("RETURN")
 	)
-	private void postRenderCrosshair(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void postRenderCrosshair(final GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
 		ShoulderSurfing.getInstance().getCrosshairRenderer().postRenderCrosshair(guiGraphics);
 	}
 }

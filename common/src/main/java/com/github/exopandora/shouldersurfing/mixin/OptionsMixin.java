@@ -5,7 +5,9 @@ import com.github.exopandora.shouldersurfing.api.client.Perspective;
 import com.github.exopandora.shouldersurfing.config.Config;
 import com.github.exopandora.shouldersurfing.mixinduck.OptionsDuck;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
+import net.minecraft.client.renderer.state.OptionsRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,5 +37,19 @@ abstract class OptionsMixin implements OptionsDuck {
 	@Unique
 	public void shouldersurfing$setCameraTypeDirect(CameraType cameraType) {
 		this.cameraType = cameraType;
+	}
+	
+	@Inject(
+		method = "extractRenderState",
+		at = @At("TAIL")
+	)
+	private void extractRenderState(final OptionsRenderState optionsState, CallbackInfo ci) {
+		if (Minecraft.getInstance().getCameraEntity() != null && IShoulderSurfing.getInstance().isShoulderSurfing()) {
+			optionsState.bobView = switch (Config.CLIENT.getCameraConfig().getViewBobbingMode()) {
+				case INHERIT -> optionsState.bobView;
+				case ON -> true;
+				case OFF -> false;
+			};
+		}
 	}
 }

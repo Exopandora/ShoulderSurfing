@@ -31,11 +31,9 @@ abstract class ClientLevelMixin extends Level {
 		RegistryAccess registryAccess,
 		Holder<DimensionType> dimensionTypeRegistration,
 		boolean isClientSide,
-		boolean isDebug,
-		long seed,
 		int maxChainedNeighborUpdates
 	) {
-		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, isDebug, seed, maxChainedNeighborUpdates);
+		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
 	}
 	
 	@Shadow

@@ -4,18 +4,18 @@ import com.github.exopandora.shouldersurfing.ShoulderSurfingCommon;
 import com.github.exopandora.shouldersurfing.client.InputHandler;
 import com.github.exopandora.shouldersurfing.client.gui.MapOverlayRenderer;
 import com.github.exopandora.shouldersurfing.config.Config;
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
-import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.client.ConfigScreenFactoryRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
+import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.neoforged.fml.config.ModConfig.Type;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
 public class ShoulderSurfingFabric implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		ConfigRegistry.INSTANCE.register(ShoulderSurfingCommon.MOD_ID, Type.CLIENT, Config.CLIENT_SPEC);
+		ConfigRegistry.INSTANCE.register(ShoulderSurfingCommon.MOD_ID, ModConfig.Type.CLIENT, Config.CLIENT_SPEC);
 		ConfigScreenFactoryRegistry.INSTANCE.register(ShoulderSurfingCommon.MOD_ID, ConfigurationScreen::new);
 		KeyMappingHelper.registerKeyMapping(InputHandler.CAMERA_LEFT);
 		KeyMappingHelper.registerKeyMapping(InputHandler.CAMERA_RIGHT);

@@ -1,9 +1,10 @@
 package com.github.exopandora.shouldersurfing.client.renderer.rendertype;
 
 import com.github.exopandora.shouldersurfing.client.renderer.ShoulderSurfingRenderPipelines;
+import com.github.exopandora.shouldersurfing.client.renderer.pipeline.variant.EntityRenderPipelineVariantExtensions;
 import com.github.exopandora.shouldersurfing.mixin.RenderTypeAccessor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -16,8 +17,11 @@ import java.util.function.Function;
 public class ShoulderSurfingRenderTypes {
 	private static final Function<Identifier, RenderType> ARMOR_TRANSLUCENT_NO_CULL = Util.memoize(
 		texture -> {
-			var state = RenderSetup.builder(ShoulderSurfingRenderPipelines.ARMOR_TRANSLUCENT_NO_CULL)
-				.setOitPipelines(ShoulderSurfingRenderPipelines.OIT_ENTITY_TRANSLUCENT)
+			var state = RenderSetup.builder(
+				stage -> RenderPipelines.entity(
+						new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRANSLUCENT_NO_CULL, stage)
+					)
+				)
 				.withTexture("Sampler0", texture)
 				.useLightmap()
 				.useOverlay()
@@ -31,8 +35,7 @@ public class ShoulderSurfingRenderTypes {
 	
 	private static final Function<Identifier, RenderType> ARMOR_TRANSLUCENT_NO_CULL_GLINT = Util.memoize(
 		texture -> {
-			var state = RenderSetup.builder(ShoulderSurfingRenderPipelines.ARMOR_TRANSLUCENT_NO_CULL_GLINT)
-				.setOitPipelines(ShoulderSurfingRenderPipelines.OIT_ENTITY_TRANSLUCENT_GLINT)
+			var state = RenderSetup.builder(ShoulderSurfingRenderPipelines::armorTranslucentNoCullGlint)
 				.withTexture("Sampler0", texture)
 				.withTexture("GlintSampler", ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR)
 				.setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING)
@@ -48,8 +51,11 @@ public class ShoulderSurfingRenderTypes {
 	
 	private static final Function<Identifier, RenderType> ARMOR_TRIM_TRANSLUCENT = Util.memoize(
 		texture -> {
-			var state = RenderSetup.builder(ShoulderSurfingRenderPipelines.ARMOR_TRIM_TRANSLUCENT)
-				.setOitPipelines(ShoulderSurfingRenderPipelines.OIT_ENTITY_TRANSLUCENT)
+			var state = RenderSetup.builder(
+					stage -> RenderPipelines.entity(
+						new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRANSLUCENT_NO_CULL, stage)
+					)
+				)
 				.withTexture("Sampler0", texture)
 				.useLightmap()
 				.useOverlay()
@@ -64,8 +70,11 @@ public class ShoulderSurfingRenderTypes {
 	
 	private static final Function<Identifier, RenderType> ARMOR_TRIM_TRANSLUCENT_DECAL = Util.memoize(
 		texture -> {
-			var state = RenderSetup.builder(ShoulderSurfingRenderPipelines.ARMOR_DECAL_TRANSLUCENT_NO_CULL)
-				.setOitPipelines(RenderPipelines.OIT_ENTITY)
+			var state = RenderSetup.builder(
+					stage -> RenderPipelines.entity(
+						new RenderPipelines.EntityParameters(EntityRenderPipelineVariantExtensions.ARMOR_TRIM_TRANSLUCENT_DECAL, stage)
+					)
+				)
 				.withTexture("Sampler0", texture)
 				.useLightmap()
 				.useOverlay()
@@ -79,8 +88,7 @@ public class ShoulderSurfingRenderTypes {
 	
 	private static final RenderType TRIMMED_ARMOR_GLINT_TRANSLUCENT = RenderTypeAccessor.invokeCreate(
 		"trimmed_armor_glint_translucent",
-		RenderSetup.builder(ShoulderSurfingRenderPipelines.GLINT_TRANSLUCENT)
-			.setOitPipelines(ShoulderSurfingRenderPipelines.OIT_TRIMMED_ARMOR_GLINT_TRANSLUCENT)
+		RenderSetup.builder(ShoulderSurfingRenderPipelines::trimmedArmorGlintTranslucent)
 			.withTexture("Sampler0", ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR)
 			.setTextureTransform(TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING)
 			.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)

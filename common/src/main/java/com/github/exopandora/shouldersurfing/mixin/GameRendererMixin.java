@@ -6,10 +6,7 @@ import com.github.exopandora.shouldersurfing.client.ShoulderSurfing;
 import com.github.exopandora.shouldersurfing.config.Config;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.state.GameRenderState;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -17,9 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GameRenderer.class)
 abstract class GameRendererMixin {
-	@Shadow
-	private @Final GameRenderState gameRenderState;
-	
 	@Inject(
 		method = "render",
 		at = @At("TAIL")
@@ -37,21 +31,6 @@ abstract class GameRendererMixin {
 	)
 	private boolean doRenderCrosshair(CameraType cameraType) {
 		return IShoulderSurfing.getInstance().getCrosshairRenderer().isCrosshairVisible();
-	}
-	
-	@Inject(
-		method = "extractOptions",
-		at = @At("TAIL")
-	)
-	private void extractOptions(CallbackInfo ci) {
-		if (IShoulderSurfing.getInstance().isShoulderSurfing()) {
-			var optionsRenderState = this.gameRenderState.optionsRenderState;
-			optionsRenderState.bobView = switch (Config.CLIENT.getCameraConfig().getViewBobbingMode()) {
-				case INHERIT -> optionsRenderState.bobView;
-				case ON -> true;
-				case OFF -> false;
-			};
-		}
 	}
 	
 	@Inject(

@@ -71,7 +71,7 @@ public enum CobblemonEventHandler {
 			var partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
 			var yRotLerped = Mth.rotLerp(partialTick, vehicle.yRotO, vehicle.getYRot());
 			var delta = Mth.wrapDegrees(event.getResult().y() - yRotLerped);
-			var clamped = Mth.clamp(delta, -105.0F, 105.0F);
+			var clamped = Math.clamp(delta, -105.0F, 105.0F);
 			event.setResult(event.getResult().add(0, clamped - delta));
 		}
 	}

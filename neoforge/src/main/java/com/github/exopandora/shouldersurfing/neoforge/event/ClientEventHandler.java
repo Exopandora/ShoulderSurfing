@@ -9,9 +9,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.FrameGraphSetupEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 public class ClientEventHandler {
 	@SubscribeEvent
@@ -22,8 +22,8 @@ public class ClientEventHandler {
 	}
 	
 	@SubscribeEvent
-	public static void preRenderGuiOverlayEvent(RenderGuiLayerEvent.Pre event) {
-		if (VanillaGuiLayers.CROSSHAIR.equals(event.getName())) {
+	public static void preRenderGuiOverlayEvent(RenderHudLayerEvent.Pre event) {
+		if (VanillaHudLayers.CROSSHAIR.equals(event.getName())) {
 			if (!IShoulderSurfing.getInstance().getCrosshairRenderer().isCrosshairVisible()) {
 				event.setCanceled(true);
 			}
@@ -31,11 +31,11 @@ public class ClientEventHandler {
 	}
 	
 	@SubscribeEvent
-	public static void registerGuiOverlaysEvent(RegisterGuiLayersEvent event) {
+	public static void registerGuiOverlaysEvent(RegisterHudLayersEvent event) {
 		event.registerBelow(
-			VanillaGuiLayers.CROSSHAIR,
+			VanillaHudLayers.CROSSHAIR,
 			Identifier.fromNamespaceAndPath(ShoulderSurfingCommon.MOD_ID, "pre_crosshair"),
-			(guiGraphics, deltaTracker) -> {
+			(guiGraphics) -> {
 				var crosshairRenderer = ShoulderSurfing.getInstance().getCrosshairRenderer();
 				if (crosshairRenderer.isCrosshairVisible()) {
 					crosshairRenderer.preRenderCrosshair(guiGraphics);
@@ -43,9 +43,9 @@ public class ClientEventHandler {
 			}
 		);
 		event.registerAbove(
-			VanillaGuiLayers.CROSSHAIR,
+			VanillaHudLayers.CROSSHAIR,
 			Identifier.fromNamespaceAndPath(ShoulderSurfingCommon.MOD_ID, "post_crosshair"),
-			(guiGraphics, deltaTracker) -> {
+			(guiGraphics) -> {
 				var crosshairRenderer = ShoulderSurfing.getInstance().getCrosshairRenderer();
 				if (crosshairRenderer.isCrosshairVisible()) {
 					crosshairRenderer.postRenderCrosshair(guiGraphics);

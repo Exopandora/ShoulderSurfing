@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[12,)"
+loaderVersion = "[13,)"
 license = "MIT"
 
 [[mixins]]
@@ -29,14 +29,14 @@ displayTest = "NONE"
 [[dependencies.${modId}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.${modId}]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.0-beta,)"
+versionRange = "[26.4.0.21-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 

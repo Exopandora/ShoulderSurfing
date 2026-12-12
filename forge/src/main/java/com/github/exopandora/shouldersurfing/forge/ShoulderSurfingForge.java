@@ -6,7 +6,7 @@ import com.github.exopandora.shouldersurfing.client.ShoulderSurfing;
 import com.github.exopandora.shouldersurfing.client.gui.MapOverlayRenderer;
 import com.github.exopandora.shouldersurfing.config.Config;
 import com.github.exopandora.shouldersurfing.forge.event.ClientEventHandler;
-import fuzs.forgeconfigapiport.forge.api.v5.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.forge.api.v6.NeoForgeConfigRegistry;
 import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.MovementInputUpdateEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
@@ -105,7 +105,7 @@ public class ShoulderSurfingForge {
 			ForgeLayeredDraw.POST_SLEEP_STACK,
 			MapOverlayRenderer.IDENTIFIER,
 			ForgeLayeredDraw.DEMO_OVERLAY,
-			MapOverlayRenderer::extractMapOverlay
+			(guiGraphicsExtractor, _) -> MapOverlayRenderer.extractMapOverlay(guiGraphicsExtractor)
 		);
 	}
 	

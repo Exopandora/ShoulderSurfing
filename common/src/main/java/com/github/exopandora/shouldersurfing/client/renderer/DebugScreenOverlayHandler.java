@@ -2,18 +2,16 @@ package com.github.exopandora.shouldersurfing.client.renderer;
 
 import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugGroups;
+import net.minecraft.client.gui.components.debug.DebugScreenDisplayer;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 
-import java.util.List;
-import java.util.Locale;
-
 public class DebugScreenOverlayHandler {
-	public static void appendDebugText(List<String> lines) {
-		var instance = IShoulderSurfing.getInstance();
-		if (instance.isShoulderSurfing() && !Minecraft.getInstance().showOnlyReducedInfo() && instance.isCameraDecoupled()) {
-			var index = findFacingDebugTextIndex(lines);
-			if (index != -1 && (index + 1 == lines.size() || index + 1 < lines.size() && !lines.get(index + 1).startsWith("Camera: "))) {
+	public static void appendDebugText(DebugScreenDisplayer displayer) {
+		if (Minecraft.getInstance().getCameraEntity() != null) {
+			var instance = IShoulderSurfing.getInstance();
+			if (instance.isShoulderSurfing() && !Minecraft.getInstance().showOnlyReducedInfo() && instance.isCameraDecoupled()) {
 				var camera = instance.getCamera();
 				var direction = Direction.fromYRot(camera.getYRot());
 				var axis = switch (direction) {
@@ -23,19 +21,19 @@ public class DebugScreenOverlayHandler {
 					case EAST -> "Towards positive X";
 					default -> "Invalid";
 				};
-				var yRot = Mth.wrapDegrees(camera.getYRot());
-				var xRot = Mth.wrapDegrees(camera.getXRot());
-				lines.add(index + 1, String.format(Locale.ROOT, "Camera: %s (%s) (%.1f / %.1f)", direction, axis, yRot, xRot));
+				displayer.addFactToGroup(
+					DebugGroups.POSITION,
+					"Camera",
+					fact -> fact.value(direction.toString())
+						.text(" (")
+						.value(axis)
+						.text(") (")
+						.formattedValue("%.1f", Mth.wrapDegrees(camera.getYRot()))
+						.text(" / ")
+						.formattedValue("%.1f", Mth.wrapDegrees(camera.getXRot()))
+						.text(")")
+				);
 			}
 		}
-	}
-	
-	private static int findFacingDebugTextIndex(List<String> lines) {
-		for (var x = 0; x < lines.size(); x++) {
-			if (lines.get(x).startsWith("Facing: ")) {
-				return x;
-			}
-		}
-		return -1;
 	}
 }

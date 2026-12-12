@@ -98,7 +98,7 @@ public record Vec2f(float x, float y) {
 	
 	public Vec2f clampX(float min, float max) {
 		return new Vec2f(
-			Mth.clamp(this.x, min, max),
+			Math.clamp(this.x, min, max),
 			this.y
 		);
 	}

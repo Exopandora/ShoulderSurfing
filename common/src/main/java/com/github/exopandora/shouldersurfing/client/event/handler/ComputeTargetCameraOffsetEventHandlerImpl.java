@@ -241,13 +241,13 @@ public class ComputeTargetCameraOffsetEventHandlerImpl {
 			var cameraConfig = Config.CLIENT.getCameraConfig();
 			var targetOffsetX = cameraConfig.isOffsetXUnlimited()
 				? event.getResult().x()
-				: Mth.clamp(event.getResult().x(), cameraConfig.getMinOffsetX(), cameraConfig.getMaxOffsetX());
+				: Math.clamp(event.getResult().x(), cameraConfig.getMinOffsetX(), cameraConfig.getMaxOffsetX());
 			var targetOffsetY = cameraConfig.isOffsetYUnlimited()
 				? event.getResult().y()
-				: Mth.clamp(event.getResult().y(), cameraConfig.getMinOffsetY(), cameraConfig.getMaxOffsetY());
+				: Math.clamp(event.getResult().y(), cameraConfig.getMinOffsetY(), cameraConfig.getMaxOffsetY());
 			var targetOffsetZ = cameraConfig.isOffsetZUnlimited()
 				? event.getResult().z()
-				: Mth.clamp(event.getResult().z(), cameraConfig.getMinOffsetZ(), cameraConfig.getMaxOffsetZ());
+				: Math.clamp(event.getResult().z(), cameraConfig.getMinOffsetZ(), cameraConfig.getMaxOffsetZ());
 			event.setResult(new Vec3(targetOffsetX, targetOffsetY, targetOffsetZ));
 		}
 	}

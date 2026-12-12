@@ -15,11 +15,11 @@ import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = ShoulderSurfingCommon.MOD_ID, dist = Dist.CLIENT)
@@ -75,9 +75,9 @@ public class ShoulderSurfingNeoForge {
 	}
 	
 	@SubscribeEvent
-	public void registerGuiLayersEvent(RegisterGuiLayersEvent event) {
+	public void registerGuiLayersEvent(RegisterHudLayersEvent event) {
 		event.registerBelow(
-			VanillaGuiLayers.DEMO_OVERLAY,
+			VanillaHudLayers.DEMO_OVERLAY,
 			MapOverlayRenderer.IDENTIFIER,
 			MapOverlayRenderer::extractMapOverlay
 		);

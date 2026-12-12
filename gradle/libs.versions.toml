@@ -1,27 +1,27 @@
 [versions]
-minecraft = "26.3"
-forge = "26.3-66.0.8"
-neoforge = "26.3.0.7-beta"
-neoform = "26.3-1"
-fabric-loader = "0.19.5"
-fabric-api = "0.160.6+26.3"
+minecraft = "26.4"
+forge = "26.4-67.0.4"
+neoforge = "26.4.0.21-beta"
+neoform = "26.4-1"
+fabric-loader = "0.20.1"
+fabric-api = "0.169.2+26.4"
 mixin = "0.17.4+mixin.0.8.7"
-forgeconfigapiport = "26.3.1"
-wthit-common = "mojmap-21.0.0"
+forgeconfigapiport = "26.4.2"
+wthit-common = "mojmap-22.1.0"
 wthit-forge = "forge-21.0.0"
 wthit-neoforge = "neo-21.0.0"
-wthit-fabric = "fabric-21.0.0"
-jade-common = "8892782" # 26.3.x-26.3.1-neoforge
-jade-forge = "8892782" # 26.3.x-26.3.1-neoforge
-jade-neoforge = "8892782" # 26.3.x-26.3.1-neoforge
-jade-fabric = "8892530" # 26.3.x-26.3.1-fabric
+wthit-fabric = "fabric-22.1.0"
+jade-common = "10154219" # 26.4.x-26.4.1-neoforge
+jade-forge = "10154219" # 26.4.x-26.4.1-neoforge
+jade-neoforge = "10154219" # 26.4.x-26.4.1-neoforge
+jade-fabric = "10139971" # 26.4.x-26.4.1-fabric
 curios = "17.0.0-beta.2+26.3"
 cobblemon-common = "7otgw3aH" # neoforge-1.8.1+1.21.1
 cobblemon-neoforge = "7otgw3aH" # neoforge-1.8.1+1.21.1
 cobblemon-fabric = "gBW3vLC7" # fabric-1.8.1+1.21.1
-iris-common = "1.11.6+26.3-fabric"
-iris-fabric = "1.11.6+26.3-fabric"
-iris-neoforge = "1.11.6+26.3-fabric"
+iris-common = "1.12.3+26.4-fabric"
+iris-fabric = "1.12.3+26.4-fabric"
+iris-neoforge = "1.12.3+26.4-fabric"
 
 [libraries]
 minecraft-forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
@@ -42,7 +42,7 @@ jade-forge = { module = "curse.maven:jade-324717", version.ref = "jade-forge" }
 jade-neoforge = { module = "curse.maven:jade-324717", version.ref = "jade-neoforge" }
 jade-fabric = { module = "curse.maven:jade-324717", version.ref = "jade-fabric" }
 curios-neoforge = { module = "top.theillusivec4.curios:curios-neoforge", version.ref = "curios" }
-eventbus-validator = { module = "net.minecraftforge:eventbus-validator", version = "7.0.6" }
+eventbus-validator = { module = "net.minecraftforge:eventbus-validator", version = "7.0.7" }
 cobblemon-common = { module = "maven.modrinth:cobblemon", version.ref = "cobblemon-common" }
 cobblemon-neoforge = { module = "maven.modrinth:cobblemon", version.ref = "cobblemon-neoforge" }
 cobblemon-fabric = { module = "maven.modrinth:cobblemon", version.ref = "cobblemon-fabric" }
@@ -53,6 +53,6 @@ iris-fabric = { module = "maven.modrinth:iris", version.ref = "iris-fabric" }
 [plugins]
 modpublishplugin = { id = "me.modmuss50.mod-publish-plugin", version = "2.2.1" }
 forgegradle = { id = "net.minecraftforge.gradle", version = "7.0.40" }
-fabricloom = { id = "net.fabricmc.fabric-loom", version = "1.17-SNAPSHOT" }
-moddevgradle = { id = "net.neoforged.moddev", version = "2.0.147" }
+fabricloom = { id = "net.fabricmc.fabric-loom", version = "1.19-SNAPSHOT" }
+moddevgradle = { id = "net.neoforged.moddev", version = "2.0.150" }
 idea-ext = { id = "org.jetbrains.gradle.plugin.idea-ext", version = "1.4.1" }

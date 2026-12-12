@@ -22,19 +22,19 @@ public enum ComputeCameraEntityTransparencyEventHandlerImpl implements ComputeCa
 			var instance = IShoulderSurfing.getInstance();
 			var renderOffset = instance.getCamera().getRenderOffset();
 			var offset = instance.getClientConfig().getCameraConfig().getOffset();
-			var alphaX = (float) Mth.clamp(Math.abs(renderOffset.x()) / Math.min(Math.abs(offset.x()), entity.getBbWidth() / 2.0D), 0, 1.0F);
+			var alphaX = (float) Math.clamp(Math.abs(renderOffset.x()) / Math.min(Math.abs(offset.x()), entity.getBbWidth() / 2.0D), 0, 1.0F);
 			float alphaY = 0;
 			if (renderOffset.y() > 0) {
-				alphaY = (float) Mth.clamp(renderOffset.y() / Math.min(offset.y(), entity.getBbHeight() - entity.getEyeHeight()), 0, 1.0F);
+				alphaY = (float) Math.clamp(renderOffset.y() / Math.min(offset.y(), entity.getBbHeight() - entity.getEyeHeight()), 0, 1.0F);
 			} else if (renderOffset.y() < 0) {
-				alphaY = (float) Mth.clamp(renderOffset.y() / Math.min(offset.y(), entity.getEyeHeight()), 0, 1.0F);
+				alphaY = (float) Math.clamp(renderOffset.y() / Math.min(offset.y(), entity.getEyeHeight()), 0, 1.0F);
 			}
 			var alphaXY = 1.0F;
 			if (alphaX < 1.0F || alphaY < 1.0F) {
 				alphaXY = (float) Math.sqrt(alphaX * alphaX + alphaY * alphaY);
 			}
-			var alphaZ = 1.0F - easeOutCirc((float) Mth.clamp(1 - Math.abs(renderOffset.z()) / Math.min(entity.getBbHeight(), offset.z()), 0, 1.0F));
-			var result = Mth.clamp(Math.min(alphaXY, alphaZ), MIN_CAMERA_ENTITY_ALPHA, 1.0F);
+			var alphaZ = 1.0F - easeOutCirc((float) Math.clamp(1 - Math.abs(renderOffset.z()) / Math.min(entity.getBbHeight(), offset.z()), 0, 1.0F));
+			var result = Math.clamp(Math.min(alphaXY, alphaZ), MIN_CAMERA_ENTITY_ALPHA, 1.0F);
 			if (result < event.getResult()) {
 				event.setResult(result);
 			}
