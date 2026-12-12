@@ -184,12 +184,13 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 			var cameraEntity = Minecraft.getInstance().getCameraEntity();
 			if (cameraEntity != null) {
 				var ceilingRadius = Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsCeilingSize().getRadius();
+				var ceilingHeight = Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsMaxCeilingHeight();
 				var level = cameraEntity.level();
 				var eyePos = BlockPos.containing(cameraEntity.getEyePosition(1.0F));
 				var minX = eyePos.getX() - ceilingRadius;
 				var maxX = eyePos.getX() + ceilingRadius + 1;
 				var minY = eyePos.getY();
-				var maxY = level.getMaxY();
+				var maxY = ceilingHeight == 0 ? level.getMaxY() : (minY + ceilingHeight);
 				var minZ = eyePos.getZ() - ceilingRadius;
 				var maxZ = eyePos.getZ() + ceilingRadius + 1;
 				if (minY <= maxY) {
