@@ -1,4 +1,4 @@
-# Unreleased
+# 5.4.0
 - Updated to 26.4
 - Added options to automatically switch to temporary first person when aiming
   - Added the option to configure whether to switch to temporary first person when aiming (default: false)
