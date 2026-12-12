@@ -1,30 +1,28 @@
 # Unreleased
+- Added options to automatically switch to temporary first person when aiming
+  - Added the option to configure whether to switch to temporary first person when aiming (default: false)
+  - Added the option to configure the additional time to stay in temporary first person when aiming (default: 20)
+  - Added the option to configure the minimum time to stay in temporary first person when aiming (default: 60)
+  - Removed STATIC_WITH_1PP and DYNAMIC_WITH_1PP crosshair types.
+- Added options to automatically switch to temporary first person when climbing
+  - Added the option to configure whether to switch to temporary first person when climbing (default: false)
+  - Added the option to configure the additional time to stay in temporary first person when climbing (default: 20)
+  - Added the option to configure the minimum time to stay in temporary first person when climbing (default: 60)
+- Added options to automatically switch to temporary first person when fall flying
+  - Added the option to configure whether to switch to temporary first person when fall flying (default: false)
+  - Added the option to configure the additional time to stay in temporary first person when fall flying (default: 0)
+  - Added the option to configure the minimum time to stay in temporary first person when fall flying (default: 0)
 - Added options to automatically switch to temporary first person when indoors
   - Added the option to configure whether to switch to temporary first person when indoors (default: false)
   - Added the option to configure the cooldown time before temporary first person can be entered again (default: 60)
   - Added the option to configure the additional time to stay in temporary first person when going outdoors again (default: 20)
   - Added the option to configure the minimum time to stay in temporary first person when indoors (default: 60)
   - Added the option to configure the ceiling size required to trigger temporary first person (default: 3x3)
-- Added options to automatically switch to temporary first person when aiming
-  - Added the option to configure whether to switch to temporary first person when aiming (default: false)
-  - Added the option to configure the additional time to stay in temporary first person when aiming (default: 20)
-  - Added the option to configure the minimum time to stay in temporary first person when aiming (default: 60)
-- Added options to automatically switch to temporary first person when aiming
-  - Added the option to configure whether to switch to temporary first person when aiming (default: false)
-  - Added the option to configure the additional time to stay in temporary first person when aiming (default: 20)
-  - Added the option to configure the minimum time to stay in temporary first person when aiming (default: 60)
+  - Added the option to configure the maximum height to check for ceilings that can trigger temporary first person (default: 0)
 - Added options to automatically switch to temporary first person when being a passenger
   - Added the option to configure whether to switch to temporary first person when being a passenger (default: false)
   - Added the option to configure the additional time to stay in temporary first person when being a passenger (default: 0)
   - Added the option to configure the minimum time to stay in temporary first person when being a passenger (default: 0)
-- Added options to automatically switch to temporary first person when fall flying
-  - Added the option to configure whether to switch to temporary first person when fall flying (default: false)
-  - Added the option to configure the additional time to stay in temporary first person when fall flying (default: 0)
-  - Added the option to configure the minimum time to stay in temporary first person when fall flying (default: 0)
-- Added options to automatically switch to temporary first person when climbing
-  - Added the option to configure whether to switch to temporary first person when climbing (default: false)
-  - Added the option to configure the additional time to stay in temporary first person when climbing (default: 20)
-  - Added the option to configure the minimum time to stay in temporary first person when climbing (default: 60)
 - Moved config options perspective.temporary_first_person_in_constrained_spaces.* to perspective.temporary_first_person.when_in_constrained_space.*
 - Limited render type replacement to camera entity rendering pass which should lead to less visual artifacts
 - Updated Russian translations (thanks to mpustovoi)
