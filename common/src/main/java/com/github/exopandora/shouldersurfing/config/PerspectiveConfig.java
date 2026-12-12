@@ -45,6 +45,7 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final IntValue temporaryFirstPersonWhenIndoorsAdditionalTime;
 	private final IntValue temporaryFirstPersonWhenIndoorsCooldownTime;
 	private final EnumValue<CeilingSize> temporaryFirstPersonWhenIndoorsCeilingSize;
+	private final IntValue temporaryFirstPersonWhenIndoorsMaxCeilingHeight;
 	
 	private final BooleanValue isTemporaryFirstPersonWhenPassengerEnabled;
 	private final IntValue temporaryFirstPersonWhenPassengerMinimumTime;
@@ -206,6 +207,11 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.ceiling_size")
 			.defineEnum("ceiling_size", CeilingSize.SIZE_3X3, CeilingSize.values());
 		
+		this.temporaryFirstPersonWhenIndoorsMaxCeilingHeight = builder
+			.comment("The maximum height above the player to check for a ceiling. Set to 0 to check for ceilings at any height.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.max_ceiling_height")
+			.defineInRange("max_ceiling_height", 0, 0, Integer.MAX_VALUE);
+		
 		builder.pop();
 		builder.push("when_passenger");
 		
@@ -366,6 +372,11 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public CeilingSize getTemporaryFirstPersonWhenIndoorsCeilingSize() {
 		return this.temporaryFirstPersonWhenIndoorsCeilingSize.get();
+	}
+	
+	@Override
+	public int getTemporaryFirstPersonWhenIndoorsMaxCeilingHeight() {
+		return this.temporaryFirstPersonWhenIndoorsMaxCeilingHeight.get();
 	}
 	
 	@Override

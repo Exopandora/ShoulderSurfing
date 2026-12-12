@@ -312,6 +312,8 @@
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.cooldown_time.tooltip": "The time in ticks temporary first person will be on cooldown before it can be entered again.",
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.ceiling_size": "Ceiling size",
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.ceiling_size.tooltip": "The size of the ceiling in blocks that needs to exist above the player in order to be considered indoors.",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.max_ceiling_height": "Maximum ceiling height",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.max_ceiling_height.tooltip": "The maximum height above the player to check for a ceiling. Set to 0 to check for ceilings at any height.",
 
   "${modId}.configuration.when_passenger.button": "Edit",
   "${modId}.configuration.when_passenger": "When passenger",
