@@ -93,6 +93,8 @@ public interface IPerspectiveConfig {
 	
 	CeilingSize getTemporaryFirstPersonWhenIndoorsCeilingSize();
 	
+	int getTemporaryFirstPersonWhenIndoorsMaxCeilingHeight();
+	
 	boolean isTemporaryFirstPersonWhenPassengerEnabled();
 	
 	int getTemporaryFirstPersonWhenPassengerMinimumTime();
