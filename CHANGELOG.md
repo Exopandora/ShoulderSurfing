@@ -24,6 +24,7 @@
   - Added the option to configure the additional time to stay in temporary first person when being a passenger (default: 0)
   - Added the option to configure the minimum time to stay in temporary first person when being a passenger (default: 0)
 - Moved config options perspective.temporary_first_person_in_constrained_spaces.* to perspective.temporary_first_person.when_in_constrained_space.*
+- Added Arabic translation (thanks to A-AL-ANAZI)
 - Updated Russian translations (thanks to mpustovoi)
 - Fixed underwater item interaction
 
