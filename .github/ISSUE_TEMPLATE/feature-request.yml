@@ -10,3 +10,10 @@ body:
       description: A clear and concise description of what feature you want and why.
     validations:
       required: true
+  - type: checkboxes
+    id: ai-disclosure
+    attributes:
+      label: AI Usage Policy
+      options:
+        - label: I confirm that this issue was written without the use of AI tools (e.g., ChatGPT, Claude, Copilot).
+          required: true

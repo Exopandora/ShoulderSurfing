@@ -47,8 +47,11 @@ body:
     id: minecraft-version
     attributes:
       label: Minecraft version
+      description: |
+        Only the Minecraft versions listed below are supported.
       multiple: true
       options:
+        - '26.4'
         - '26.3'
         - '26.2'
         - '1.21.11'
@@ -72,3 +75,10 @@ body:
       description: Add any other information about the problem.
     validations:
       required: false
+  - type: checkboxes
+    id: ai-disclosure
+    attributes:
+      label: AI Usage Policy
+      options:
+        - label: I confirm that this issue was written without the use of AI tools (e.g., ChatGPT, Claude, Copilot).
+          required: true
