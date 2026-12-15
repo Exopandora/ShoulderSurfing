@@ -1,8 +1,7 @@
 package com.github.exopandora.shouldersurfing.compat.iris;
 
-import com.github.exopandora.shouldersurfing.client.renderer.ShoulderSurfingRenderPipelines;
+import com.github.exopandora.shouldersurfing.client.renderer.pipeline.ShoulderSurfingRenderPipelines;
 import com.github.exopandora.shouldersurfing.client.renderer.pipeline.variant.EntityRenderPipelineVariantExtensions;
-import net.irisshaders.iris.api.v0.IrisApi;
 import net.irisshaders.iris.pipeline.IrisPipelines;
 import net.irisshaders.iris.pipeline.programs.ShaderKey;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;

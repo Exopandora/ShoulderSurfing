@@ -1,4 +1,4 @@
-package com.github.exopandora.shouldersurfing.client.renderer;
+package com.github.exopandora.shouldersurfing.client.renderer.pipeline;
 
 import com.github.exopandora.shouldersurfing.ShoulderSurfingCommon;
 import com.github.exopandora.shouldersurfing.client.renderer.pipeline.variant.EntityRenderPipelineVariantExtensions;

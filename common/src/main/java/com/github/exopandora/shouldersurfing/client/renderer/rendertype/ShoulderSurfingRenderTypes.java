@@ -1,6 +1,6 @@
 package com.github.exopandora.shouldersurfing.client.renderer.rendertype;
 
-import com.github.exopandora.shouldersurfing.client.renderer.ShoulderSurfingRenderPipelines;
+import com.github.exopandora.shouldersurfing.client.renderer.pipeline.ShoulderSurfingRenderPipelines;
 import com.github.exopandora.shouldersurfing.client.renderer.pipeline.variant.EntityRenderPipelineVariantExtensions;
 import com.github.exopandora.shouldersurfing.mixin.RenderTypeAccessor;
 import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
