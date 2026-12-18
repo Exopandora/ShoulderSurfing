@@ -51,7 +51,7 @@ body:
         Only the Minecraft versions listed below are supported.
       multiple: true
       options:
-        - '26.4'
+        - '26.4.x'
         - '26.3'
         - '26.2'
         - '1.21.11'
