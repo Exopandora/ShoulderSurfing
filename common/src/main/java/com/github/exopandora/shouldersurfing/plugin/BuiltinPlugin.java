@@ -24,6 +24,7 @@ import com.github.exopandora.shouldersurfing.client.event.handler.SetupCameraRot
 import com.github.exopandora.shouldersurfing.compat.Mods;
 import com.github.exopandora.shouldersurfing.compat.cobblemon.event.handler.CobblemonEventHandler;
 import com.github.exopandora.shouldersurfing.compat.create.event.handler.CreateModEventHandler;
+import com.github.exopandora.shouldersurfing.compat.createfly.event.handler.CreateFlyModEventHandler;
 import com.github.exopandora.shouldersurfing.compat.curios.event.handler.ICuriosEventHandler;
 import org.apache.commons.lang3.StringUtils;
 
@@ -83,6 +84,9 @@ public class BuiltinPlugin implements IShoulderSurfingPlugin {
 		eventBus.register(CameraEntityDeltaMovementTickEventHandler.INSTANCE);
 		registerCompatibilityEventHandlers(Mods.CREATE, () ->
 			eventBus.register(2000, CreateModEventHandler.INSTANCE)
+		);
+		registerCompatibilityEventHandlers(Mods.CREATE_FLY, () ->
+			eventBus.register(2000, CreateFlyModEventHandler.INSTANCE)
 		);
 		registerCompatibilityEventHandlers(Mods.CURIOS, () ->
 			ServiceLoader.load(ICuriosEventHandler.class).findFirst().ifPresent(eventBus::register)
