@@ -1,10 +1,13 @@
+# Unreleased
+- Fixed compatibility with Create Fly
+
 # 5.4.0
 - Updated to 26.4
 - Added options to automatically switch to temporary first person when aiming
   - Added the option to configure whether to switch to temporary first person when aiming (default: false)
   - Added the option to configure the additional time to stay in temporary first person when aiming (default: 20)
   - Added the option to configure the minimum time to stay in temporary first person when aiming (default: 60)
-  - Removed STATIC_WITH_1PP and DYNAMIC_WITH_1PP crosshair types.
+  - Removed STATIC_WITH_1PP and DYNAMIC_WITH_1PP crosshair types
 - Added options to automatically switch to temporary first person when climbing
   - Added the option to configure whether to switch to temporary first person when climbing (default: false)
   - Added the option to configure the additional time to stay in temporary first person when climbing (default: 20)
