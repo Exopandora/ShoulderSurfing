@@ -153,7 +153,7 @@ The binaries for each platform can be found in the following directories:
 
 - Cobblemon
 - Create
-- Create-Fly
+- Create-Fly (tested with 26.3-6.0.9-3)
 - Curios
 - Iris (tested with 1.11.6+26.3)
 - Neat (tested with 26.2-49)
