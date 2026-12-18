@@ -4,7 +4,7 @@ import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing;
 import com.github.exopandora.shouldersurfing.api.client.world.phys.IObjectPicker;
 import com.github.exopandora.shouldersurfing.api.client.world.phys.PickContext;
 import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.content.contraptions.ContraptionHandlerClient;
+import com.zurrtum.create.client.content.contraptions.ContraptionHandlerClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -21,9 +21,8 @@ class ContraptionHandlerClientMixin {
 		cancellable = true,
 		remap = false
 	)
-	private static void getRayInputs(LocalPlayer player, CallbackInfoReturnable<Couple<Vec3>> cir) {
+	private static void getRayInputs(Minecraft minecraft, LocalPlayer player, CallbackInfoReturnable<Couple<Vec3>> cir) {
 		if (IShoulderSurfing.getInstance().isShoulderSurfing()) {
-			var minecraft = Minecraft.getInstance();
 			var camera = minecraft.gameRenderer.getMainCamera();
 			var partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(true);
 			var interactionRange = IObjectPicker.maxInteractionRange(player);

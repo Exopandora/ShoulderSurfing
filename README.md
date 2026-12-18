@@ -153,7 +153,7 @@ The binaries for each platform can be found in the following directories:
 
 - Cobblemon
 - Create
-- Create-Fly
+- Create-Fly (tested with 1.21.11-6.0.9-5)
 - Curios
 - Neat
 - TslatEntityStatus
