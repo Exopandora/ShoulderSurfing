@@ -194,16 +194,19 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 				var minZ = eyePos.getZ() - ceilingRadius;
 				var maxZ = eyePos.getZ() + ceilingRadius + 1;
 				if (minY <= maxY) {
-					return hasCeiling(level, minX, minY, minZ, maxX, maxY, maxZ);
+					var requiredCoverage = Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsMinCeilingCoverage() / 100;
+					return hasCeiling(level, minX, minY, minZ, maxX, maxY, maxZ, (float) requiredCoverage);
 				}
 			}
 			return false;
 		}
 		
-		private static boolean hasCeiling(Level level, int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+		private static boolean hasCeiling(Level level, int minX, int minY, int minZ, int maxX, int maxY, int maxZ, float requiredCoverage) {
+			var maxMissingCeilingBlocks = Math.abs(maxX - minX) * Math.abs(maxZ - minZ) * (1F - requiredCoverage);
+			var missingCeilingBlocks = 0;
 			for (var x = minX; x < maxX; x++) {
 				for (var z = minZ; z < maxZ; z++) {
-					if (!hasColumnCollision(level, x, z, minY, maxY)) {
+					if (!hasColumnCollision(level, x, z, minY, maxY) && ++missingCeilingBlocks >= maxMissingCeilingBlocks) {
 						return false;
 					}
 				}
