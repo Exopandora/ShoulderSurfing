@@ -318,6 +318,8 @@
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.max_ceiling_height.tooltip": "The maximum height above the player to check for a ceiling. Set to 0 to check for ceilings at any height.",
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.min_ceiling_coverage": "Minimum ceiling coverage",
   "${modId}.configuration.perspective.temporary_first_person.when_indoors.min_ceiling_coverage.tooltip": "The minimum percentage of ceiling blocks that need to exist above the player in order to be considered indoors.",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.non_ceiling_blocks": "Non-ceiling blocks",
+  "${modId}.configuration.perspective.temporary_first_person.when_indoors.non_ceiling_blocks.tooltip": "The list of blocks that do not count as ceiling blocks. This config option supports regular expressions. Example: 'minecraft:.*leaves' matches 'minecraft:oak_leaves' and 'minecraft:spruce_leaves'.",
 
   "${modId}.configuration.when_passenger.button": "Edit",
   "${modId}.configuration.when_passenger": "When passenger",
