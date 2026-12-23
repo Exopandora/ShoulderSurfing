@@ -3,6 +3,8 @@ package com.github.exopandora.shouldersurfing.api.config;
 import com.github.exopandora.shouldersurfing.api.client.CeilingSize;
 import com.github.exopandora.shouldersurfing.api.client.Perspective;
 
+import java.util.List;
+
 public interface IPerspectiveConfig {
 	boolean isThirdPersonReplaced();
 	
@@ -96,6 +98,8 @@ public interface IPerspectiveConfig {
 	int getTemporaryFirstPersonWhenIndoorsMaxCeilingHeight();
 	
 	double getTemporaryFirstPersonWhenIndoorsMinCeilingCoverage();
+	
+	List<? extends String> getTemporaryFirstPersonWhenIndoorsNonCeilingBlocks();
 	
 	boolean isTemporaryFirstPersonWhenPassengerEnabled();
 	

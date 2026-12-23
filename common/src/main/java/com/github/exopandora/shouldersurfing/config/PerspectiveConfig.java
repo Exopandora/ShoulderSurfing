@@ -10,6 +10,10 @@ import net.minecraftforge.common.ForgeConfigSpec.DoubleValue;
 import net.minecraftforge.common.ForgeConfigSpec.EnumValue;
 import net.minecraftforge.common.ForgeConfigSpec.IntValue;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import static com.github.exopandora.shouldersurfing.ShoulderSurfingCommon.MOD_ID;
 
 public class PerspectiveConfig implements IPerspectiveConfig {
@@ -47,6 +51,7 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	private final EnumValue<CeilingSize> temporaryFirstPersonWhenIndoorsCeilingSize;
 	private final IntValue temporaryFirstPersonWhenIndoorsMaxCeilingHeight;
 	private final DoubleValue temporaryFirstPersonWhenIndoorsMinCeilingCoverage;
+	private final ConfigValue<List<? extends String>> temporaryFirstPersonWhenIndoorsNonCeilingBlocks;
 	
 	private final BooleanValue isTemporaryFirstPersonWhenPassengerEnabled;
 	private final IntValue temporaryFirstPersonWhenPassengerMinimumTime;
@@ -218,6 +223,11 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.min_ceiling_coverage")
 			.defineInRange("min_ceiling_coverage", 100.0D, 0.0D, 100.0D);
 		
+		this.temporaryFirstPersonWhenIndoorsNonCeilingBlocks = builder
+			.comment("The list of blocks that do not count as ceiling blocks. This config option supports regular expressions. Example: 'minecraft:.*leaves' matches 'minecraft:oak_leaves' and 'minecraft:spruce_leaves'.")
+			.translation(MOD_ID + ".configuration.perspective.temporary_first_person.when_indoors.non_ceiling_blocks")
+			.defineList("non_ceiling_blocks", ArrayList::new, Objects::nonNull);
+		
 		builder.pop();
 		builder.push("when_passenger");
 		
@@ -388,6 +398,11 @@ public class PerspectiveConfig implements IPerspectiveConfig {
 	@Override
 	public double getTemporaryFirstPersonWhenIndoorsMinCeilingCoverage() {
 		return this.temporaryFirstPersonWhenIndoorsMinCeilingCoverage.get();
+	}
+	
+	@Override
+	public List<? extends String> getTemporaryFirstPersonWhenIndoorsNonCeilingBlocks() {
+		return this.temporaryFirstPersonWhenIndoorsNonCeilingBlocks.get();
 	}
 	
 	@Override
