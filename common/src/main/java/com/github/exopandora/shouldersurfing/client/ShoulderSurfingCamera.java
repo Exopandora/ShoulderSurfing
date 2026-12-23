@@ -195,7 +195,7 @@ public class ShoulderSurfingCamera implements IShoulderSurfingCamera {
 	
 	private static BlockCollisionPredicate getBlockCollisionPredicate(Vec3 endPos) {
 		return (BlockState state, BlockGetter level, BlockPos pos) -> {
-			if (hasNoCollision(state, level, pos)) {
+			if (hasNoCameraCollision(state, level, pos)) {
 				return true;
 			}
 			if (Config.CLIENT.getCameraConfig().isIgnoringBlockPillars()) {
@@ -296,7 +296,7 @@ public class ShoulderSurfingCamera implements IShoulderSurfingCamera {
 		return EventHooks.isRidingBoat((LivingEntity) entity, vehicle);
 	}
 	
-	public static boolean hasNoCollision(BlockState state, BlockGetter level, BlockPos pos) {
+    public static boolean hasNoCameraCollision(BlockState state, BlockGetter level, BlockPos pos) {
 		for (var expression : Config.CLIENT.getCameraConfig().getNonCollidableBlocks()) {
 			if (!state.canOcclude() || !state.isCollisionShapeFullBlock(level, pos)) {
 				var predicate = Util.expressionToMatchPredicate(expression);
