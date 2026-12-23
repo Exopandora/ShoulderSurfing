@@ -9,10 +9,11 @@ import com.github.exopandora.shouldersurfing.api.client.event.TickEvent;
 import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputeTemporaryFirstPersonStateEventHandler;
 import com.github.exopandora.shouldersurfing.api.client.event.handler.PerspectiveChangedEventHandler;
 import com.github.exopandora.shouldersurfing.api.client.event.handler.TickEventHandler;
-import com.github.exopandora.shouldersurfing.client.ShoulderSurfingCamera;
+import com.github.exopandora.shouldersurfing.api.util.Util;
 import com.github.exopandora.shouldersurfing.config.Config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -226,7 +227,17 @@ public class ComputeTemporaryFirstPersonStateEventHandlerImpl {
 		}
 		
 		private static boolean hasCollision(BlockState blockState, Level level, BlockPos pos) {
-			return !blockState.isAir() && !blockState.getCollisionShape(level, pos).isEmpty() && !ShoulderSurfingCamera.hasNoCollision(blockState, level, pos);
+			if (!blockState.isAir() && !blockState.getCollisionShape(level, pos).isEmpty()) {
+				for (var expression : Config.CLIENT.getPerspectiveConfig().getTemporaryFirstPersonWhenIndoorsNonCeilingBlocks()) {
+					var predicate = Util.expressionToMatchPredicate(expression);
+					var identifier = BuiltInRegistries.BLOCK.getKey(blockState.getBlock()).toString();
+					if (predicate.test(identifier)) {
+						return false;
+					}
+				}
+				return true;
+			}
+			return false;
 		}
 		
 		@Override
