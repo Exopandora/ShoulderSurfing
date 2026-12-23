@@ -222,7 +222,7 @@ public class ComputeTargetCameraOffsetEventHandlerImpl {
 		
 		private static BlockCollisionPredicate getBlockCollisionPredicate() {
 			return (BlockState state, BlockGetter level, BlockPos pos) -> {
-				if (ShoulderSurfingCamera.hasNoCollision(state, level, pos)) {
+				if (ShoulderSurfingCamera.hasNoCameraCollision(state, level, pos)) {
 					return true;
 				}
 				if (Config.CLIENT.getCameraConfig().isIgnoringBlockPillars()) {
