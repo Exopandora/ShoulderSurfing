@@ -16,9 +16,12 @@ import com.github.exopandora.shouldersurfing.api.model.PickOrigin;
 import com.github.exopandora.shouldersurfing.api.model.PickVector;
 import com.github.exopandora.shouldersurfing.api.model.TurningMode;
 import com.github.exopandora.shouldersurfing.api.model.ViewBobbingMode;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.List;
 
+@ApiStatus.Internal
+@SuppressWarnings("deprecation")
 class ClientConfigAdapter implements IClientConfig {
 	private final com.github.exopandora.shouldersurfing.api.config.IClientConfig config;
 	

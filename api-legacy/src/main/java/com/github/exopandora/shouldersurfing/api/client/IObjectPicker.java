@@ -6,6 +6,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.IObjectPicker}
+ */
+@Deprecated
 public interface IObjectPicker extends com.github.exopandora.shouldersurfing.api.client.world.phys.IObjectPicker {
 	HitResult pick(PickContext context, double interactionRange, float partialTick, Player player);
 	

@@ -2,6 +2,10 @@ package com.github.exopandora.shouldersurfing.api.model;
 
 import net.minecraft.world.phys.Vec3;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.PickOrigin}
+ */
+@Deprecated
 public enum PickOrigin {
 	PLAYER((cameraPosition, eyePosition, rayTraceStartOffset) -> eyePosition.add(rayTraceStartOffset)),
 	CAMERA((cameraPosition, eyePosition, rayTraceStartOffset) -> cameraPosition);

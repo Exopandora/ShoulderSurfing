@@ -29,7 +29,10 @@ import com.github.exopandora.shouldersurfing.api.event.IEventBus;
 import com.github.exopandora.shouldersurfing.api.math.Vec2f;
 import com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingRegistrar;
 import net.minecraft.client.Minecraft;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
+@SuppressWarnings("deprecation")
 public class ShoulderSurfingRegistrarAdapter implements IShoulderSurfingRegistrar {
 	private final IEventBus eventBus;
 	

@@ -8,6 +8,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Predicate;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.DynamicPickContext}
+ */
+@Deprecated
 public final class DynamicPickContext extends PickContext {
 	final PickVector pickVector;
 	

@@ -11,6 +11,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Predicate;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.OffsetPickContext}
+ */
+@Deprecated
 public final class OffsetPickContext extends PickContext {
 	final PickOrigin blockPickOrigin;
 	final PickOrigin entityPickOrigin;

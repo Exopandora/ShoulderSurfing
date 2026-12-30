@@ -4,7 +4,9 @@ import com.github.exopandora.shouldersurfing.api.event.IEventBus;
 import com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingPlugin;
 import com.github.exopandora.shouldersurfing.legacy.adapter.ShoulderSurfingRegistrarAdapter;
 import com.github.exopandora.shouldersurfing.legacy.mixinduck.IShoulderSurfingLegacyPlugin;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public class LegacyPluginAdapter implements IShoulderSurfingPlugin {
 	private final IShoulderSurfingLegacyPlugin legacyPlugin;
 	

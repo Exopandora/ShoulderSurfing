@@ -8,6 +8,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Predicate;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.ObstructionPickContext}
+ */
+@Deprecated
 public final class ObstructionPickContext extends PickContext {
 	final Vec3 endPos;
 	

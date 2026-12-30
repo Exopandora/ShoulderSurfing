@@ -6,6 +6,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.PickVector}
+ */
+@Deprecated
 public enum PickVector {
 	PLAYER((camera, entity, partialTick) -> entityViewVector(entity, partialTick)),
 	CAMERA((camera, entity, partialTick) -> new Vec3(camera.getLookVector()));
