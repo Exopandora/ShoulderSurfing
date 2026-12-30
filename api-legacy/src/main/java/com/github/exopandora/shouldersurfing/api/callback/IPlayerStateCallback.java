@@ -1,5 +1,15 @@
 package com.github.exopandora.shouldersurfing.api.callback;
 
+import com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerAttackStateEvent;
+import com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerInteractionStateEvent;
+import com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerPickStateEvent;
+import com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerRideBoatStateEvent;
+import com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerUseItemStateEvent;
+import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputePlayerAttackStateEventHandler;
+import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputePlayerInteractionStateEventHandler;
+import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputePlayerPickStateEventHandler;
+import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputePlayerRideBoatStateEventHandler;
+import com.github.exopandora.shouldersurfing.api.client.event.handler.ComputePlayerUseItemStateEventHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,7 +30,14 @@ import org.jetbrains.annotations.Nullable;
  * If no callback provides a definitive result, the default logic is used.
  *
  * @since 4.15.0
+ * @deprecated Replace with
+ *     {@link ComputePlayerAttackStateEventHandler},
+ *     {@link ComputePlayerInteractionStateEventHandler},
+ *     {@link ComputePlayerPickStateEventHandler},
+ *     {@link ComputePlayerUseItemStateEventHandler} and
+ *     {@link ComputePlayerRideBoatStateEventHandler}
  */
+@Deprecated
 public interface IPlayerStateCallback {
 	/**
 	 * Determines whether the player is currently attacking.
@@ -40,11 +57,14 @@ public interface IPlayerStateCallback {
 	 *                  <li>{@link Result#PASS} – ignores this callback and lets others or the default logic decide</li>
 	 *                </ul>
 	 * @since 4.15.0
+	 * @deprecated Replace with {@link ComputePlayerAttackStateEventHandler#handle(ComputePlayerAttackStateEvent)}
 	 */
+	@Deprecated
 	default @NotNull Result isAttacking(@NotNull IsAttackingContext context) {
 		return Result.PASS;
 	}
 	
+	@Deprecated
 	record IsAttackingContext(@NotNull Minecraft minecraft) {
 	}
 	
@@ -66,11 +86,14 @@ public interface IPlayerStateCallback {
 	 *                  <li>{@link Result#PASS} – ignores this callback and lets others or the default logic decide</li>
 	 *                </ul>
 	 * @since 4.15.0
+	 * @deprecated Replace with {@link ComputePlayerInteractionStateEventHandler#handle(ComputePlayerInteractionStateEvent)}
 	 */
+	@Deprecated
 	default @NotNull Result isInteracting(@NotNull IsInteractingContext context) {
 		return Result.PASS;
 	}
 	
+	@Deprecated
 	record IsInteractingContext(@NotNull Minecraft minecraft, @NotNull LivingEntity cameraEntity) {
 	}
 	
@@ -92,11 +115,14 @@ public interface IPlayerStateCallback {
 	 *                  <li>{@link Result#PASS} – ignores this callback and lets others or the default logic decide</li>
 	 *                </ul>
 	 * @since 4.15.0
+	 * @deprecated Replace with {@link ComputePlayerPickStateEventHandler#handle(ComputePlayerPickStateEvent)}
 	 */
+	@Deprecated
 	default @NotNull Result isPicking(@NotNull IsPickingContext context) {
 		return Result.PASS;
 	}
 	
+	@Deprecated
 	record IsPickingContext(@NotNull Minecraft minecraft) {
 	}
 	
@@ -116,11 +142,14 @@ public interface IPlayerStateCallback {
 	 *                  <li>{@link Result#PASS} – ignores this callback and lets others or the default logic decide</li>
 	 *                </ul>
 	 * @since 4.15.0
+	 * @deprecated Replace with {@link ComputePlayerUseItemStateEventHandler#handle(ComputePlayerUseItemStateEvent)}
 	 */
+	@Deprecated
 	default @NotNull Result isUsingItem(@NotNull IsUsingContext context) {
 		return Result.PASS;
 	}
 	
+	@Deprecated
 	record IsUsingContext(@NotNull Minecraft minecraft, @NotNull LivingEntity cameraEntity) {
 	}
 	
@@ -134,17 +163,21 @@ public interface IPlayerStateCallback {
 	 *                  <li>{@link Result#PASS} – ignores this callback and lets others or the default logic decide</li>
 	 *                </ul>
 	 * @since 4.17.0
+	 * @deprecated Replace with {@link ComputePlayerRideBoatStateEventHandler#handle(ComputePlayerRideBoatStateEvent)}
 	 */
+	@Deprecated
 	default @NotNull Result isRidingBoat(@NotNull IsRidingBoatContext context) {
 		return Result.PASS;
 	}
 	
+	@Deprecated
 	record IsRidingBoatContext(@NotNull Minecraft minecraft, @NotNull Entity cameraEntity, @NotNull Entity vehicle) {
 	}
 	
 	/**
 	 * Represents the possible outcomes of an {@link IPlayerStateCallback}.
 	 */
+	@Deprecated
 	enum Result {
 		TRUE,
 		FALSE,

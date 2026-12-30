@@ -13,6 +13,10 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Predicate;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.world.phys.PickContext}
+ */
+@Deprecated
 public sealed abstract class PickContext permits OffsetPickContext, DynamicPickContext, ObstructionPickContext {
 	private static final Predicate<Entity> ENTITY_IS_PICKABLE = entity -> !entity.isSpectator() && entity.isPickable();
 	

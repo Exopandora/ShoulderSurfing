@@ -5,6 +5,10 @@ import com.github.exopandora.shouldersurfing.api.client.ShoulderSurfing;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.Perspective}
+ */
+@Deprecated
 public enum Perspective {
 	FIRST_PERSON(CameraType.FIRST_PERSON, CrosshairVisibility.ALWAYS),
 	THIRD_PERSON_BACK(CameraType.THIRD_PERSON_BACK, CrosshairVisibility.NEVER),

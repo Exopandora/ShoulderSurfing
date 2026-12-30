@@ -1,7 +1,10 @@
 package com.github.exopandora.shouldersurfing.legacy.adapter;
 
 import com.github.exopandora.shouldersurfing.api.client.ICameraEntityRenderer;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
+@SuppressWarnings("deprecation")
 class CameraEntityRendererAdapter implements ICameraEntityRenderer {
 	private final com.github.exopandora.shouldersurfing.api.client.renderer.ICameraEntityRenderer cameraEntityRenderer;
 	

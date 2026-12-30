@@ -2,7 +2,10 @@ package com.github.exopandora.shouldersurfing.legacy.adapter;
 
 import com.github.exopandora.shouldersurfing.api.client.ICrosshairRenderer;
 import net.minecraft.world.entity.Entity;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
+@SuppressWarnings("deprecation")
 class CrosshairRendererAdapter implements ICrosshairRenderer {
 	private final com.github.exopandora.shouldersurfing.api.client.renderer.ICrosshairRenderer crosshairRenderer;
 	

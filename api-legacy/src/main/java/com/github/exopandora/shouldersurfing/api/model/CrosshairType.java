@@ -3,6 +3,10 @@ package com.github.exopandora.shouldersurfing.api.model;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.CrosshairType}
+ */
+@Deprecated
 public enum CrosshairType {
 	ADAPTIVE,
 	DYNAMIC,

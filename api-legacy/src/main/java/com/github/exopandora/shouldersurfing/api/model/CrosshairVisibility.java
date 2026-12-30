@@ -3,6 +3,10 @@ package com.github.exopandora.shouldersurfing.api.model;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.CrosshairVisibility}
+ */
+@Deprecated
 public enum CrosshairVisibility {
 	ALWAYS,
 	NEVER,

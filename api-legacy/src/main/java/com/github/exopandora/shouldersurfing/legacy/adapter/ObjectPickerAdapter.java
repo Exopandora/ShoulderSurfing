@@ -9,7 +9,10 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
+@SuppressWarnings("deprecation")
 class ObjectPickerAdapter implements IObjectPicker {
 	private final com.github.exopandora.shouldersurfing.api.client.world.phys.IObjectPicker objectPicker;
 	
