@@ -1,5 +1,9 @@
 package com.github.exopandora.shouldersurfing.api.model;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.ViewBobbingMode}
+ */
+@Deprecated
 public enum ViewBobbingMode {
 	INHERIT,
 	ON,

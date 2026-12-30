@@ -7,6 +7,7 @@ import com.github.exopandora.shouldersurfing.api.client.IObjectPicker;
 import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfingCamera;
 import com.github.exopandora.shouldersurfing.api.model.Perspective;
 
+@SuppressWarnings("deprecation")
 public interface IShoulderSurfingLegacy {
 	default IShoulderSurfingCamera getCamera() {
 		throw new AssertionError();

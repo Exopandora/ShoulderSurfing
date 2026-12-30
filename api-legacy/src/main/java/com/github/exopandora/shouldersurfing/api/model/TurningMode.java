@@ -6,6 +6,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.TurningMode}
+ */
+@Deprecated
 public enum TurningMode {
 	ALWAYS(Predicates.alwaysTrue()),
 	NEVER(Predicates.alwaysFalse()),

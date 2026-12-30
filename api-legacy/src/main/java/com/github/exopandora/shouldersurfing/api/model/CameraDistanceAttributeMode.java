@@ -1,5 +1,9 @@
 package com.github.exopandora.shouldersurfing.api.model;
 
+/**
+ * @deprecated Replace with {@link com.github.exopandora.shouldersurfing.api.client.CameraDistanceAttributeMode}
+ */
+@Deprecated
 public enum CameraDistanceAttributeMode {
 	RELATIVE,
 	ABSOLUTE,

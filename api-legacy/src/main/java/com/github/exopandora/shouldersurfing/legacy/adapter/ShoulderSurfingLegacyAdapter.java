@@ -8,7 +8,10 @@ import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing;
 import com.github.exopandora.shouldersurfing.api.client.IShoulderSurfingCamera;
 import com.github.exopandora.shouldersurfing.api.model.Perspective;
 import com.github.exopandora.shouldersurfing.legacy.mixinduck.IShoulderSurfingLegacy;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
+@SuppressWarnings("deprecation")
 public class ShoulderSurfingLegacyAdapter implements IShoulderSurfingLegacy, IShoulderSurfing {
 	@Override
 	public IShoulderSurfingCamera getCamera() {
